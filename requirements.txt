@@ -1,1 +1,11 @@
--r backend/requirements.txt
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+python-multipart>=0.0.22
+av>=16
+firebase-admin>=6.5
+# The saved model files were pickled with this exact scikit-learn version. Retrain (civicresolve_ml/train.py) before changing it.
+scikit-learn==1.9.1
+numpy>=1.26
+joblib>=1.3
+psycopg[binary]>=3.2,<4
