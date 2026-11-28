@@ -142,7 +142,14 @@ export const api = {
   departments: () => call<string[]>("/departments"),
   sla: () => call<SlaInfo>("/admin/sla"),
   saveSla: (hours: Record<string, number>) => call<{ effective: Record<string, number> }>("/admin/sla", { method: "PUT", body: J({ hours }) }),
-  setRole: (b: { email: string; role: "citizen" | "staff" | "admin"; department?: string }) => call<{ ok: boolean }>("/admin/roles", { method: "POST", body: J(b) }),
+  setRole: (b: { email: string; role: "citizen" | "staff" | "admin"; department?: string }) => {
+    const send = (access?: string) => call<{ok: boolean}>("/admin/roles", {method: "POST", headers: directoryHeaders(access), body: J(b)});
+    return send().catch(async (err: unknown) => {
+      if (!(err instanceof ApiError) || err.status !== 428 || !canConnectLocalDirectory) throw err;
+      const {authorizeOfficerDirectory} = await import("./firebase");
+      return send(await authorizeOfficerDirectory());
+    });
+  },
   categories: () => call<Record<string, string>>("/categories"),
   publicHotspots: () => call<PublicSpot[]>("/public/hotspots"),
   reassign: (id: string, b: { category: string; note?: string }) => call<Summary>(`/staff/complaints/${encodeURIComponent(id)}/reassign`, { method: "PATCH", body: J(b) }),

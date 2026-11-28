@@ -581,7 +581,7 @@ class RoleIn(BaseModel):
 
 
 @app.post("/admin/roles")
-def set_role(body: RoleIn, user: Principal = Depends(staff_user)):
+def set_role(body: RoleIn, user: Principal = Depends(staff_user), x_directory_access: str | None = Header(default=None)):
     """Give a signed-up person the staff or admin role. They must sign out and in again to pick it up."""
     if user.role != "admin":
         raise HTTPException(403, "admin only")
@@ -591,16 +591,17 @@ def set_role(body: RoleIn, user: Principal = Depends(staff_user)):
         raise HTTPException(400, "roles come from dev sign-in while DEV_MODE=1")
     from firebase_admin import auth
 
-    try:
-        target = auth.get_user_by_email(body.email)
-    except Exception as e:
-        raise HTTPException(404, "no signed-up user with that email") from e
-    claims = {**(target.custom_claims or {}), "role": body.role}
-    if body.role == "staff":
-        claims["department"] = body.department
-    else:
-        claims.pop("department", None)
-    auth.set_custom_user_claims(target.uid, claims)
+    from .firebase_officers import directory
+    with directory(x_directory_access) as admin_app:
+        target = auth.get_user_by_email(body.email, app=admin_app)
+        if target.uid == user.uid and body.role != "admin":
+            raise HTTPException(409, "Use another administrator to change your own role.")
+        claims = {**(target.custom_claims or {}), "role": body.role}
+        if body.role == "staff":
+            claims["department"] = body.department
+        else:
+            claims.pop("department", None)
+        auth.set_custom_user_claims(target.uid, claims, app=admin_app)
     return {"ok": True, "uid": target.uid}
 
 
