@@ -15,16 +15,17 @@ def migrate(source):
         db.execute("SELECT pg_advisory_xact_lock(18567191)")
         db.execute(Path(__file__).with_name("neon_schema.sql").read_text())
         for table, key in (("complaints", "id"), ("meta", "key"), ("videos", "id")):
-            count = 0
-            for identifier, raw in src.execute(f"SELECT {key}, data FROM {table}"):
-                value = raw if table == "videos" else json.loads(raw)
-                param = value if table == "videos" else Jsonb(value)
-                db.execute(f"INSERT INTO civic_{table} VALUES (%s,%s) ON CONFLICT DO NOTHING", (identifier, param))
-                actual = db.execute(f"SELECT data FROM civic_{table} WHERE {key}=%s", (identifier,)).fetchone()[0]
-                if actual != value:
-                    raise ValueError(f"Conflicting {table} entry {identifier}; aborting import")
-                count += 1
-            print(f"Verified {count} {table} entries")
+            expected = {ident: raw if table == "videos" else json.loads(raw)
+                        for ident, raw in src.execute(f"SELECT {key},data FROM {table}")}
+            if expected:
+                with db.cursor() as cur:
+                    cur.executemany(f"INSERT INTO civic_{table} VALUES (%s,%s) ON CONFLICT DO NOTHING",
+                                    [(ident, value if table == "videos" else Jsonb(value))
+                                     for ident, value in expected.items()])
+                actual = dict(db.execute(f"SELECT {key},data FROM civic_{table} WHERE {key}=ANY(%s)", (list(expected),)))
+                if expected != actual:
+                    raise ValueError(f"Conflicting {table} entries; aborting import")
+            print(f"Verified {len(expected)} {table} entries", flush=True)
         for row in src.execute("SELECT id,email FROM subscribers"):
             db.execute("INSERT INTO civic_subscribers VALUES (%s,%s) ON CONFLICT DO NOTHING", row)
             assert db.execute("SELECT 1 FROM civic_subscribers WHERE id=%s AND email=%s", row).fetchone()
