@@ -1,4 +1,4 @@
-# CivicResolve AI (SIH26-S02)
+# CivicResolve AI 
 
 AI grievance classification, priority scoring, duplicate detection, hotspot clustering and an officer queue. Runs entirely on free tiers: Firebase Spark, Render free, GitHub Actions.
 
