@@ -1,0 +1,22 @@
+# Render Blueprint: free web service for the FastAPI backend.
+# Free instances sleep after 15 idle minutes (about 1 minute to wake). The keep-alive workflow in .github/workflows pings /health.
+services:
+  - type: web
+    name: civicresolve-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: JOB_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false            # e.g. https://your-project.web.app
+      - key: FIREBASE_CREDENTIALS
+        sync: false            # service-account JSON, one line
+      - key: CITY_LAT
+        value: "28.6139"

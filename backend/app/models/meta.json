@@ -1,0 +1,99 @@
+{
+  "version": "tfidf-lr-2026.10.2",
+  "labels": [
+    "Electricity & Power",
+    "Other / General",
+    "Parks & Public Spaces",
+    "Public Safety & Nuisance",
+    "Roads & Footpaths",
+    "Sanitation & Sewage",
+    "Streetlights",
+    "Traffic & Mobility",
+    "Waste Management",
+    "Water Supply"
+  ],
+  "subcategories": {
+    "Electricity & Power": [
+      "Dangerous / Exposed Live Wire",
+      "Electricity Meter Defect",
+      "Low / High Voltage Fluctuation",
+      "Power Outage / Blackout",
+      "Sparking Transformer"
+    ],
+    "Other / General": [
+      "General Civic Inquiry",
+      "Municipal Staff Behavior Complaint",
+      "Uncategorized Administrative Request"
+    ],
+    "Parks & Public Spaces": [
+      "Broken Fencing / Park Gate",
+      "Damaged Park Benches/Equipment",
+      "Garden Littering",
+      "Overgrown Vegetation / Unmaintained Grass"
+    ],
+    "Public Safety & Nuisance": [
+      "Dilapidated Structure Hazard",
+      "Fallen Tree / Danger Branch",
+      "Illegal Construction / Encroachment",
+      "Noise Pollution",
+      "Stray Animal Menace"
+    ],
+    "Roads & Footpaths": [
+      "Damaged Footpath",
+      "Illegal Speedbreaker",
+      "Missing Manhole Cover",
+      "Pothole",
+      "Waterlogging on Road"
+    ],
+    "Sanitation & Sewage": [
+      "Bad Odor / Chemical Leak",
+      "Blocked Drain/Gutter",
+      "Dirty Public Toilet",
+      "Open Manhole / Drain",
+      "Sewage Overflow"
+    ],
+    "Streetlights": [
+      "Broken Light Pole",
+      "Flickering Streetlight",
+      "Light On During Daytime",
+      "Streetlight Not Working"
+    ],
+    "Traffic & Mobility": [
+      "Abandoned Vehicle",
+      "Broken Traffic Signal",
+      "Illegal Parking / Road Obstruction",
+      "Traffic Jam / Congestion Point"
+    ],
+    "Waste Management": [
+      "Burning Waste / Plastic",
+      "Dead Animal Removal",
+      "Garbage Dump Spill",
+      "Littered Public Place",
+      "Uncollected Garbage"
+    ],
+    "Water Supply": [
+      "Contaminated/Dirty Water",
+      "Low Water Pressure",
+      "No Water Supply",
+      "Pipeline Burst/Leakage",
+      "Water Tanker Request"
+    ]
+  },
+  "department_by_category": {
+    "Roads & Footpaths": "Public Works Department (PWD)",
+    "Water Supply": "Municipal Water Supply & Sewerage Board",
+    "Sanitation & Sewage": "Drainage & Sewerage Department",
+    "Waste Management": "Solid Waste Management (SWM) Dept",
+    "Electricity & Power": "State Electricity Distribution Board",
+    "Streetlights": "Street Lighting Department",
+    "Traffic & Mobility": "Traffic Police & Urban Transport Authority",
+    "Public Safety & Nuisance": "Municipal Enforcement & Disaster Management",
+    "Parks & Public Spaces": "Parks & Horticulture Department",
+    "Other / General": "General Municipal Administration"
+  },
+  "confidence_threshold": 0.5,
+  "duplicate_similarity_threshold": 0.437,
+  "embedding_dim": 128,
+  "handwritten_weight": 3,
+  "encoder": "tfidf-lsa-128"
+}

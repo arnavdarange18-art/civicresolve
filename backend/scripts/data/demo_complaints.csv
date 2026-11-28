@@ -1,0 +1,301 @@
+complaint_id,text,category,subcategory,language,source
+HW-0001,"Huge pothole right in front of the school gate, two bikers fell this week already. Please fix it before someone gets seriously hurt.",Roads & Footpaths,Pothole,English,hand_written
+HW-0002,The road near the petrol pump has so many craters that auto drivers refuse to come to our lane.,Roads & Footpaths,Pothole,English,hand_written
+HW-0003,"Footpath tiles outside the bank are broken and uneven, my elderly mother tripped yesterday evening.",Roads & Footpaths,Damaged Footpath,English,hand_written
+HW-0004,Every time it rains the whole stretch outside our society gets flooded knee deep and the water stays for two days.,Roads & Footpaths,Waterlogging on Road,English,hand_written
+HW-0005,"Manhole cover is missing on the main road near the bus stop, someone has put a branch in it as a warning.",Roads & Footpaths,Missing Manhole Cover,English,hand_written
+HW-0006,"Somebody built a very high speed breaker without any paint or markings, vehicles hit it at night and bikes skid.",Roads & Footpaths,Illegal Speedbreaker,English,hand_written
+HW-0007,"Road surface got washed away after rain, just gravel and deep holes left on the lane behind the market.",Roads & Footpaths,Pothole,English,hand_written
+HW-0008,"Pavement is completely blocked by broken slabs and construction debris, we are forced to walk on the main road.",Roads & Footpaths,Damaged Footpath,English,hand_written
+HW-0009,"Rainwater is not draining from the underpass, cars get stuck there every monsoon.",Roads & Footpaths,Waterlogging on Road,English,hand_written
+HW-0010,"There is an uncovered manhole in the middle of the lane, children play nearby. Very dangerous.",Roads & Footpaths,Missing Manhole Cover,English,hand_written
+HW-0011,"bhai hamare gali mein bohot bada gadha ho gaya hai, kal ek scooter wala gir gaya tha",Roads & Footpaths,Pothole,Hinglish,hand_written
+HW-0012,"main road pe itne gaddhe hain ki gaadi chalana mushkil hai, BMC ko kitni baar bola",Roads & Footpaths,Pothole,Hinglish,hand_written
+HW-0013,"footpath ki tiles tooti padi hain mandir ke saamne, budhe log gir jaate hain",Roads & Footpaths,Damaged Footpath,Hinglish,hand_written
+HW-0014,"baarish ke baad road pe ghutne tak paani bhar jata hai, 2 din tak nikalta nahi",Roads & Footpaths,Waterlogging on Road,Hinglish,hand_written
+HW-0015,"chauraha ke paas manhole ka dhakkan gayab hai, raat ko koi bhi gir sakta hai",Roads & Footpaths,Missing Manhole Cover,Hinglish,hand_written
+HW-0016,"school ke paas kisi ne bina permission ka speed breaker bana diya hai, bahut oonchaa hai",Roads & Footpaths,Illegal Speedbreaker,Hinglish,hand_written
+HW-0017,"sadak ki halat kharab hai, pura tar ukhad gaya hai aur gitti bikhri padi hai",Roads & Footpaths,Pothole,Hinglish,hand_written
+HW-0018,"footpath pe pura malba pada hai, chalne ki jagah hi nahi bachi",Roads & Footpaths,Damaged Footpath,Hinglish,hand_written
+HW-0019,"underpass me paani jama ho gaya hai, gaadiyan beech me fas jaati hain",Roads & Footpaths,Waterlogging on Road,Hinglish,hand_written
+HW-0020,"gali ke beech me khula manhole hai, bachche wahan khelte hain please dhakkan lagwao",Roads & Footpaths,Missing Manhole Cover,Hinglish,hand_written
+HW-0021,"हमारी कॉलोनी की सड़क पर बहुत बड़े-बड़े गड्ढे हो गए हैं, दोपहिया वाहन चलाना मुश्किल है।",Roads & Footpaths,Pothole,Hindi,hand_written
+HW-0022,"बारिश के बाद मुख्य सड़क बिल्कुल खराब हो गई है, कृपया जल्दी मरम्मत करवाएँ।",Roads & Footpaths,Pothole,Hindi,hand_written
+HW-0023,अस्पताल के सामने की फुटपाथ की टाइलें टूटी हुई हैं और बुज़ुर्ग लोग गिर जाते हैं।,Roads & Footpaths,Damaged Footpath,Hindi,hand_written
+HW-0024,"थोड़ी सी बारिश में भी सड़क पर घुटनों तक पानी भर जाता है, निकासी की कोई व्यवस्था नहीं है।",Roads & Footpaths,Waterlogging on Road,Hindi,hand_written
+HW-0025,"चौराहे पर मैनहोल का ढक्कन गायब है, रात में हादसे का डर रहता है।",Roads & Footpaths,Missing Manhole Cover,Hindi,hand_written
+HW-0026,"बिना किसी सूचना के गली में ऊँचा स्पीड ब्रेकर बना दिया गया है, गाड़ियाँ उछल जाती हैं।",Roads & Footpaths,Illegal Speedbreaker,Hindi,hand_written
+HW-0027,"स्कूल जाने वाली सड़क पर गहरे गड्ढे हैं, बच्चों की साइकिलें फँस जाती हैं।",Roads & Footpaths,Pothole,Hindi,hand_written
+HW-0028,"पैदल चलने की जगह पर पत्थर और मलबा पड़ा है, लोग सड़क पर चलने को मजबूर हैं।",Roads & Footpaths,Damaged Footpath,Hindi,hand_written
+HW-0029,अंडरपास में हर बार पानी भर जाता है और रास्ता बंद हो जाता है।,Roads & Footpaths,Waterlogging on Road,Hindi,hand_written
+HW-0030,"सड़क के बीच खुला मैनहोल है, कोई दुर्घटना हो सकती है, तुरंत ढक्कन लगवाएँ।",Roads & Footpaths,Missing Manhole Cover,Hindi,hand_written
+HW-0031,"No water has come in our taps since Monday morning, we are buying bottled water for the children.",Water Supply,No Water Supply,English,hand_written
+HW-0032,"Water pressure is so low that it barely reaches the first floor, motor does not help either.",Water Supply,Low Water Pressure,English,hand_written
+HW-0033,"The tap water is yellowish and smells like rust, my daughter got a stomach infection after drinking it.",Water Supply,Contaminated/Dirty Water,English,hand_written
+HW-0034,"A main pipeline is leaking at the corner of the lane, clean water has been flowing on the road for days.",Water Supply,Pipeline Burst/Leakage,English,hand_written
+HW-0035,"Our society needs a water tanker urgently as the borewell has dried up, please arrange one.",Water Supply,Water Tanker Request,English,hand_written
+HW-0036,Supply timing was changed without notice and now we get nothing in the morning when everyone needs it.,Water Supply,No Water Supply,English,hand_written
+HW-0037,Dirty brown water with small worms coming from the tap in the last two days.,Water Supply,Contaminated/Dirty Water,English,hand_written
+HW-0038,Burst pipe near the main gate is wasting thousands of litres of water every hour.,Water Supply,Pipeline Burst/Leakage,English,hand_written
+HW-0039,"Top floor flats get only a trickle of water in the evening, the pressure drops completely after 7 pm.",Water Supply,Low Water Pressure,English,hand_written
+HW-0040,"Requesting a government water tanker for our slum cluster, there has been no pipeline connection for months.",Water Supply,Water Tanker Request,English,hand_written
+HW-0041,"teen din se nal me paani nahi aaya hai, kuch bhi karo please",Water Supply,No Water Supply,Hinglish,hand_written
+HW-0042,"paani ka pressure bahut kam hai, pehli manzil tak bhi nahi chadhta",Water Supply,Low Water Pressure,Hinglish,hand_written
+HW-0043,"nal se gandha aur peela paani aa raha hai, peene layak bilkul nahi hai",Water Supply,Contaminated/Dirty Water,Hinglish,hand_written
+HW-0044,gali ke kone me pipeline fat gayi hai aur saaf paani sadak pe beh raha hai,Water Supply,Pipeline Burst/Leakage,Hinglish,hand_written
+HW-0045,"humari society me paani ka tanker chahiye, borewell sukh gaya hai",Water Supply,Water Tanker Request,Hinglish,hand_written
+HW-0046,"subah ka supply band ho gaya hai, office jaane se pehle paani hi nahi milta",Water Supply,No Water Supply,Hinglish,hand_written
+HW-0047,"tap me kaala paani aa raha hai aur badbu bhi hai, bacche beemar pad gaye",Water Supply,Contaminated/Dirty Water,Hinglish,hand_written
+HW-0048,"main line leak ho rahi hai kaafi dino se, hazaaron litre paani barbaad ho raha hai",Water Supply,Pipeline Burst/Leakage,Hinglish,hand_written
+HW-0049,"upar ki manzil pe paani ki dhaar bohot patli aati hai, motor bhi fail hai",Water Supply,Low Water Pressure,Hinglish,hand_written
+HW-0050,"basti ke liye tanker bhijwa do, 5 din se paani nahi hai",Water Supply,Water Tanker Request,Hinglish,hand_written
+HW-0051,हमारे मोहल्ले में पिछले चार दिनों से नल में पानी नहीं आया है।,Water Supply,No Water Supply,Hindi,hand_written
+HW-0052,पानी का दबाव इतना कम है कि ऊपर की मंज़िल तक पानी नहीं पहुँचता।,Water Supply,Low Water Pressure,Hindi,hand_written
+HW-0053,"नल से मटमैला और बदबूदार पानी आ रहा है, पीने लायक नहीं है।",Water Supply,Contaminated/Dirty Water,Hindi,hand_written
+HW-0054,मुख्य पाइपलाइन फट गई है और सड़क पर लगातार पानी बह रहा है।,Water Supply,Pipeline Burst/Leakage,Hindi,hand_written
+HW-0055,"कृपया हमारी बस्ती के लिए पानी का टैंकर भिजवाएँ, यहाँ पानी की भारी किल्लत है।",Water Supply,Water Tanker Request,Hindi,hand_written
+HW-0056,"सुबह-शाम की जलापूर्ति बंद है, कई दिनों से कोई सूचना भी नहीं दी गई।",Water Supply,No Water Supply,Hindi,hand_written
+HW-0057,"पानी में कीड़े निकल रहे हैं और रंग भी काला है, बच्चों की तबीयत खराब हो गई।",Water Supply,Contaminated/Dirty Water,Hindi,hand_written
+HW-0058,गली में पाइप लीक होने से गड्ढा बन गया है और पानी बर्बाद हो रहा है।,Water Supply,Pipeline Burst/Leakage,Hindi,hand_written
+HW-0059,"शाम के समय नल में बहुत धीमा पानी आता है, बाल्टी भरने में घंटों लगते हैं।",Water Supply,Low Water Pressure,Hindi,hand_written
+HW-0060,"गर्मी में पानी की बहुत कमी है, नगर निगम से टैंकर की व्यवस्था करवाई जाए।",Water Supply,Water Tanker Request,Hindi,hand_written
+HW-0061,The drain behind the vegetable market is completely choked with plastic and mosquitoes are breeding everywhere.,Sanitation & Sewage,Blocked Drain/Gutter,English,hand_written
+HW-0062,Sewage is overflowing onto the street outside my gate and the stink is unbearable.,Sanitation & Sewage,Sewage Overflow,English,hand_written
+HW-0063,The public toilet near the bus stand has not been cleaned in weeks and there is no water inside.,Sanitation & Sewage,Dirty Public Toilet,English,hand_written
+HW-0064,"Open drain running along the school wall without any cover, a child could easily fall in.",Sanitation & Sewage,Open Manhole / Drain,English,hand_written
+HW-0065,"A strong chemical smell is coming from the nala at night, people in the lane have headaches.",Sanitation & Sewage,Bad Odor / Chemical Leak,English,hand_written
+HW-0066,Manhole is overflowing with dirty water since morning and nobody has come to clear it.,Sanitation & Sewage,Sewage Overflow,English,hand_written
+HW-0067,Gutter in our lane is blocked and dirty water enters the houses whenever it rains.,Sanitation & Sewage,Blocked Drain/Gutter,English,hand_written
+HW-0068,"Ladies toilet in the community complex is broken, no door lock and filthy.",Sanitation & Sewage,Dirty Public Toilet,English,hand_written
+HW-0069,The drain cover slab near the temple has broken and the open drain is a hazard for pedestrians.,Sanitation & Sewage,Open Manhole / Drain,English,hand_written
+HW-0070,"Terrible rotten smell from the sewer line near the park, we cannot keep windows open.",Sanitation & Sewage,Bad Odor / Chemical Leak,English,hand_written
+HW-0071,"naali jam ho gayi hai, gandha paani sadak pe aa jaata hai aur machhar bohot ho gaye hain",Sanitation & Sewage,Blocked Drain/Gutter,Hinglish,hand_written
+HW-0072,"sewer overflow ho raha hai ghar ke saamne, badbu se saans lena mushkil hai",Sanitation & Sewage,Sewage Overflow,Hinglish,hand_written
+HW-0073,"public toilet bahut ganda hai, safai wala kabhi nahi aata",Sanitation & Sewage,Dirty Public Toilet,Hinglish,hand_written
+HW-0074,"school ki deewar ke saath khula naala hai, bina dhakkan ke, bacche gir sakte hain",Sanitation & Sewage,Open Manhole / Drain,Hinglish,hand_written
+HW-0075,"raat ko naale se chemical jaisi tez smell aati hai, sar dard ho jata hai",Sanitation & Sewage,Bad Odor / Chemical Leak,Hinglish,hand_written
+HW-0076,"gutter ubal raha hai subah se, koi safai karne nahi aaya",Sanitation & Sewage,Sewage Overflow,Hinglish,hand_written
+HW-0077,"gali ki drain block hai, baarish me ghar ke andar gandha paani aa jata hai",Sanitation & Sewage,Blocked Drain/Gutter,Hinglish,hand_written
+HW-0078,"mahila shauchalay tuta hua hai aur bahut gandagi hai, use karna namumkin",Sanitation & Sewage,Dirty Public Toilet,Hinglish,hand_written
+HW-0079,"mandir ke paas naale ka slab tut gaya hai, khula gadha ban gaya hai",Sanitation & Sewage,Open Manhole / Drain,Hinglish,hand_written
+HW-0080,"sewer line se sadi hui badbu aa rahi hai park ke paas, khidki khol nahi sakte",Sanitation & Sewage,Bad Odor / Chemical Leak,Hinglish,hand_written
+HW-0081,नाली कचरे से जाम हो गई है और गंदा पानी सड़क पर बह रहा है।,Sanitation & Sewage,Blocked Drain/Gutter,Hindi,hand_written
+HW-0082,"सीवर का पानी उफनकर घरों के सामने आ गया है, बहुत बदबू है।",Sanitation & Sewage,Sewage Overflow,Hindi,hand_written
+HW-0083,"सार्वजनिक शौचालय की हालत बहुत खराब है, कई दिनों से सफाई नहीं हुई।",Sanitation & Sewage,Dirty Public Toilet,Hindi,hand_written
+HW-0084,"स्कूल के पास खुली नाली है जिस पर कोई ढक्कन नहीं, बच्चों के गिरने का खतरा है।",Sanitation & Sewage,Open Manhole / Drain,Hindi,hand_written
+HW-0085,"रात में नाले से तेज़ रासायनिक गंध आती है, लोगों को सिरदर्द और उल्टी हो रही है।",Sanitation & Sewage,Bad Odor / Chemical Leak,Hindi,hand_written
+HW-0086,"मैनहोल से गंदा पानी बाहर निकल रहा है, सुबह से कोई सफाई कर्मचारी नहीं आया।",Sanitation & Sewage,Sewage Overflow,Hindi,hand_written
+HW-0087,"गली की नाली बंद पड़ी है, मच्छरों की वजह से बीमारियाँ फैल रही हैं।",Sanitation & Sewage,Blocked Drain/Gutter,Hindi,hand_written
+HW-0088,महिला शौचालय का दरवाज़ा टूटा है और पानी भी नहीं आता।,Sanitation & Sewage,Dirty Public Toilet,Hindi,hand_written
+HW-0089,नाले का स्लैब टूट गया है और खुली नाली राहगीरों के लिए खतरा बन गई है।,Sanitation & Sewage,Open Manhole / Drain,Hindi,hand_written
+HW-0090,"सीवर लाइन से सड़ी हुई बदबू आ रही है, खिड़की खोलना मुश्किल है।",Sanitation & Sewage,Bad Odor / Chemical Leak,Hindi,hand_written
+HW-0091,Garbage truck has not come to our street for over a week and the bins are overflowing onto the road.,Waste Management,Uncollected Garbage,English,hand_written
+HW-0092,The dumping yard near the colony gate keeps spilling onto the main road and dogs scatter it everywhere.,Waste Management,Garbage Dump Spill,English,hand_written
+HW-0093,"Someone is burning plastic waste every evening in the open plot, thick black smoke enters our flats.",Waste Management,Burning Waste / Plastic,English,hand_written
+HW-0094,A dead dog has been lying near the bus stop for two days and it has started to smell.,Waste Management,Dead Animal Removal,English,hand_written
+HW-0095,"People throw wrappers and bottles all over the footpath near the tea stall, no dustbin nearby.",Waste Management,Littered Public Place,English,hand_written
+HW-0096,"Door to door waste collection stopped since the new contractor started, please look into it.",Waste Management,Uncollected Garbage,English,hand_written
+HW-0097,Construction debris and garbage heap blocking half the lane for weeks now.,Waste Management,Garbage Dump Spill,English,hand_written
+HW-0098,"Leaves and garbage are burnt daily near the park, kids with asthma are suffering.",Waste Management,Burning Waste / Plastic,English,hand_written
+HW-0099,"Carcass of a cow on the roadside, please send a vehicle to remove it before disease spreads.",Waste Management,Dead Animal Removal,English,hand_written
+HW-0100,The market area is littered with rotten vegetables and packets after the weekend sale.,Waste Management,Littered Public Place,English,hand_written
+HW-0101,"ek hafte se kachra gaadi nahi aayi, dustbin bahar tak overflow ho raha hai",Waste Management,Uncollected Garbage,Hinglish,hand_written
+HW-0102,colony ke gate pe kachre ka dher lag gaya hai aur kutte phailate rehte hain,Waste Management,Garbage Dump Spill,Hinglish,hand_written
+HW-0103,"roz shaam ko khaali plot me plastic jalaya jata hai, bahut dhuan hota hai",Waste Management,Burning Waste / Plastic,Hinglish,hand_written
+HW-0104,"bus stop ke paas ek mara hua kutta do din se pada hai, badbu aa rahi hai",Waste Management,Dead Animal Removal,Hinglish,hand_written
+HW-0105,"chai ki tapri ke aas paas wrappers aur bottles faile hain, dustbin hi nahi hai",Waste Management,Littered Public Place,Hinglish,hand_written
+HW-0106,naye contractor ke baad ghar ghar se kachra uthana band ho gaya hai,Waste Management,Uncollected Garbage,Hinglish,hand_written
+HW-0107,malba aur kachra half gali band kar raha hai kaafi hafton se,Waste Management,Garbage Dump Spill,Hinglish,hand_written
+HW-0108,"park ke paas roz patte aur kachra jalate hain, asthma wale bacche pareshan hain",Waste Management,Burning Waste / Plastic,Hinglish,hand_written
+HW-0109,"sadak ke kinare gaay ki laash padi hai, jaldi uthwa lo",Waste Management,Dead Animal Removal,Hinglish,hand_written
+HW-0110,weekend market ke baad poora area sadi sabziyon aur packets se bhara hai,Waste Management,Littered Public Place,Hinglish,hand_written
+HW-0111,"हमारे इलाके में कई दिनों से कचरा गाड़ी नहीं आई है, कूड़ेदान भरकर बाहर बिखर रहा है।",Waste Management,Uncollected Garbage,Hindi,hand_written
+HW-0112,कॉलोनी के गेट के पास कचरे का ढेर लगा है और आवारा कुत्ते उसे फैला देते हैं।,Waste Management,Garbage Dump Spill,Hindi,hand_written
+HW-0113,"खाली प्लॉट में रोज़ प्लास्टिक जलाया जा रहा है, घना काला धुआँ घरों में आता है।",Waste Management,Burning Waste / Plastic,Hindi,hand_written
+HW-0114,"सड़क किनारे मरा हुआ जानवर दो दिन से पड़ा है, कृपया उठवाएँ।",Waste Management,Dead Animal Removal,Hindi,hand_written
+HW-0115,"बाज़ार में हर जगह पन्नियाँ और बोतलें फैली हैं, कहीं भी कूड़ादान नहीं है।",Waste Management,Littered Public Place,Hindi,hand_written
+HW-0116,नए ठेकेदार के आने के बाद घर-घर से कचरा उठाना बंद हो गया है।,Waste Management,Uncollected Garbage,Hindi,hand_written
+HW-0117,मलबा और कूड़ा गली का आधा रास्ता रोके हुए है।,Waste Management,Garbage Dump Spill,Hindi,hand_written
+HW-0118,"पार्क के पास रोज़ पत्ते और कचरा जलाया जाता है, बच्चों को साँस की तकलीफ़ है।",Waste Management,Burning Waste / Plastic,Hindi,hand_written
+HW-0119,"मुख्य मार्ग पर गाय का शव पड़ा है, बीमारी फैलने का डर है।",Waste Management,Dead Animal Removal,Hindi,hand_written
+HW-0120,त्योहार के बाद पूरे इलाके में गंदगी और खाली पैकेट बिखरे पड़े हैं।,Waste Management,Littered Public Place,Hindi,hand_written
+HW-0121,"A live electric wire has fallen on the road after last night's storm, near the children's play area. Please send a team immediately.",Electricity & Power,Dangerous / Exposed Live Wire,English,hand_written
+HW-0122,There has been a complete power cut in our area since 6 am and no one at the office is picking up.,Electricity & Power,Power Outage / Blackout,English,hand_written
+HW-0123,"The transformer near the market keeps sparking and made a loud bang, flames were visible.",Electricity & Power,Sparking Transformer,English,hand_written
+HW-0124,"Voltage keeps fluctuating, our fridge and TV got damaged twice this month.",Electricity & Power,Low / High Voltage Fluctuation,English,hand_written
+HW-0125,"My electricity meter is running very fast, the bill doubled though we are using the same appliances.",Electricity & Power,Electricity Meter Defect,English,hand_written
+HW-0126,"Open electrical box at the corner of the lane with wires hanging out, kids can touch it.",Electricity & Power,Dangerous / Exposed Live Wire,English,hand_written
+HW-0127,"Frequent power cuts of 4 to 5 hours every day for the last week, students cannot study.",Electricity & Power,Power Outage / Blackout,English,hand_written
+HW-0128,"Very low voltage in the evening, tube lights barely glow and the motor does not start.",Electricity & Power,Low / High Voltage Fluctuation,English,hand_written
+HW-0129,Transformer on the pole behind the temple is smoking and making a buzzing sound.,Electricity & Power,Sparking Transformer,English,hand_written
+HW-0130,The digital meter display is blank since last week and the department has not replaced it.,Electricity & Power,Electricity Meter Defect,English,hand_written
+HW-0131,"toofan ke baad bijli ka taar sadak pe gir gaya hai, current aa raha hai, jaldi aao",Electricity & Power,Dangerous / Exposed Live Wire,Hinglish,hand_written
+HW-0132,"subah se light gayi hai poore area ki, office me phone bhi koi nahi uthata",Electricity & Power,Power Outage / Blackout,Hinglish,hand_written
+HW-0133,transformer me se chingari nikal rahi hai aur zor ki awaaz aayi,Electricity & Power,Sparking Transformer,Hinglish,hand_written
+HW-0134,"voltage upar neeche hota rehta hai, fridge aur tv kharab ho gaye",Electricity & Power,Low / High Voltage Fluctuation,Hinglish,hand_written
+HW-0135,"bijli ka meter bahut tez chal raha hai, bill double aa gaya hai",Electricity & Power,Electricity Meter Defect,Hinglish,hand_written
+HW-0136,"gali ke kone me khula box hai aur taar bahar latak rahe hain, bacche chhu sakte hain",Electricity & Power,Dangerous / Exposed Live Wire,Hinglish,hand_written
+HW-0137,"roz 4-5 ghante light kat rahi hai, padhai nahi ho paati",Electricity & Power,Power Outage / Blackout,Hinglish,hand_written
+HW-0138,"shaam ko voltage bohot low rehta hai, tubelight bhi nahi jalti",Electricity & Power,Low / High Voltage Fluctuation,Hinglish,hand_written
+HW-0139,mandir ke peeche pole wale transformer se dhuan nikal raha hai,Electricity & Power,Sparking Transformer,Hinglish,hand_written
+HW-0140,"meter ki screen band hai ek hafte se, koi badalne nahi aaya",Electricity & Power,Electricity Meter Defect,Hinglish,hand_written
+HW-0141,"आँधी के बाद बिजली का तार सड़क पर गिरा हुआ है, करंट फैलने का खतरा है।",Electricity & Power,Dangerous / Exposed Live Wire,Hindi,hand_written
+HW-0142,"सुबह से पूरे मोहल्ले की बिजली गुल है, बिजली दफ्तर में कोई जवाब नहीं दे रहा।",Electricity & Power,Power Outage / Blackout,Hindi,hand_written
+HW-0143,ट्रांसफार्मर से चिंगारियाँ निकल रही हैं और तेज़ धमाका हुआ।,Electricity & Power,Sparking Transformer,Hindi,hand_written
+HW-0144,"वोल्टेज बार-बार कम-ज़्यादा होता है, घर के उपकरण खराब हो रहे हैं।",Electricity & Power,Low / High Voltage Fluctuation,Hindi,hand_written
+HW-0145,"बिजली का मीटर बहुत तेज़ चल रहा है, इस बार बिल दोगुना आया है।",Electricity & Power,Electricity Meter Defect,Hindi,hand_written
+HW-0146,खंभे से नंगे तार लटक रहे हैं और बच्चों के खेलने की जगह के पास हैं।,Electricity & Power,Dangerous / Exposed Live Wire,Hindi,hand_written
+HW-0147,"हर रोज़ चार-पाँच घंटे बिजली कटौती हो रही है, कोई सूचना नहीं दी जाती।",Electricity & Power,Power Outage / Blackout,Hindi,hand_written
+HW-0148,रात को वोल्टेज इतना कम रहता है कि पंखा भी धीमा चलता है।,Electricity & Power,Low / High Voltage Fluctuation,Hindi,hand_written
+HW-0149,बाज़ार के पास ट्रांसफार्मर से धुआँ और आग की लपटें निकल रही हैं।,Electricity & Power,Sparking Transformer,Hindi,hand_written
+HW-0150,"मीटर की रीडिंग गलत आ रही है, कई बार शिकायत करने पर भी जाँच नहीं हुई।",Electricity & Power,Electricity Meter Defect,Hindi,hand_written
+HW-0151,Streetlights on the entire stretch from the temple to the signal have not been working for two weeks and the lane is pitch dark.,Streetlights,Streetlight Not Working,English,hand_written
+HW-0152,"The lamp outside my house keeps blinking all night, very irritating and probably faulty.",Streetlights,Flickering Streetlight,English,hand_written
+HW-0153,Streetlights near the park stay on during the day and waste electricity.,Streetlights,Light On During Daytime,English,hand_written
+HW-0154,A light pole has fallen on the footpath after a truck hit it and nobody has removed it.,Streetlights,Broken Light Pole,English,hand_written
+HW-0155,"Our lane has no working street light, women are scared to walk back after office.",Streetlights,Streetlight Not Working,English,hand_written
+HW-0156,The street light flickers on and off every few seconds near the junction.,Streetlights,Flickering Streetlight,English,hand_written
+HW-0157,"These lamps are burning since morning, someone please set the timer right.",Streetlights,Light On During Daytime,English,hand_written
+HW-0158,"The pole is badly bent and leaning over the road, it looks like it will fall.",Streetlights,Broken Light Pole,English,hand_written
+HW-0159,Three lights in a row are dead near the school and there have been chain snatching incidents.,Streetlights,Streetlight Not Working,English,hand_written
+HW-0160,"Light near the bus stop keeps flashing, causes trouble for drivers at night.",Streetlights,Flickering Streetlight,English,hand_written
+HW-0161,"poori gali ki street light band hai do hafte se, andhera rehta hai",Streetlights,Streetlight Not Working,Hinglish,hand_written
+HW-0162,ghar ke bahar wali light raat bhar jalti bujhti rehti hai,Streetlights,Flickering Streetlight,Hinglish,hand_written
+HW-0163,"din me bhi street light jalti rehti hai, bijli barbaad ho rahi hai",Streetlights,Light On During Daytime,Hinglish,hand_written
+HW-0164,truck ke takrane se light ka khamba gir gaya hai aur footpath pe pada hai,Streetlights,Broken Light Pole,Hinglish,hand_written
+HW-0165,"hamari gali me koi light nahi jalti, ladkiyan raat ko darti hain",Streetlights,Streetlight Not Working,Hinglish,hand_written
+HW-0166,chauraha ki light har kuch second me blink karti hai,Streetlights,Flickering Streetlight,Hinglish,hand_written
+HW-0167,"subah se lamps on hain, timer theek karwao",Streetlights,Light On During Daytime,Hinglish,hand_written
+HW-0168,"khamba bahut tedha ho gaya hai aur sadak pe jhuka hua hai, gir sakta hai",Streetlights,Broken Light Pole,Hinglish,hand_written
+HW-0169,"school ke paas teen light kharab hain, chain snatching bhi hui hai",Streetlights,Streetlight Not Working,Hinglish,hand_written
+HW-0170,"bus stand ki light baar baar chamakti hai, drivers ko dikkat hoti hai",Streetlights,Flickering Streetlight,Hinglish,hand_written
+HW-0171,"हमारी गली में कई दिनों से स्ट्रीट लाइट बंद है, रात में पूरा अंधेरा रहता है।",Streetlights,Streetlight Not Working,Hindi,hand_written
+HW-0172,खंभे की लाइट पूरी रात टिमटिमाती रहती है।,Streetlights,Flickering Streetlight,Hindi,hand_written
+HW-0173,"दिन के समय भी स्ट्रीट लाइटें जलती रहती हैं, बिजली की बर्बादी हो रही है।",Streetlights,Light On During Daytime,Hindi,hand_written
+HW-0174,ट्रक की टक्कर से लाइट का खंभा टूटकर सड़क पर गिर गया है।,Streetlights,Broken Light Pole,Hindi,hand_written
+HW-0175,"चौराहे से मंदिर तक की सारी बत्तियाँ खराब हैं, महिलाओं को डर लगता है।",Streetlights,Streetlight Not Working,Hindi,hand_written
+HW-0176,जंक्शन की लाइट बार-बार जलती-बुझती है।,Streetlights,Flickering Streetlight,Hindi,hand_written
+HW-0177,"सुबह नौ बजे तक भी लाइटें बंद नहीं होतीं, टाइमर ठीक करवाएँ।",Streetlights,Light On During Daytime,Hindi,hand_written
+HW-0178,खंभा बुरी तरह झुक गया है और कभी भी गिर सकता है।,Streetlights,Broken Light Pole,Hindi,hand_written
+HW-0179,"स्कूल के रास्ते की लाइटें खराब हैं, बच्चे शाम को अंधेरे में लौटते हैं।",Streetlights,Streetlight Not Working,Hindi,hand_written
+HW-0180,बस स्टॉप पर लगी लाइट लगातार फ्लैश करती है।,Streetlights,Flickering Streetlight,Hindi,hand_written
+HW-0181,The traffic signal at the main junction has been dead since morning and it is complete chaos with no police around.,Traffic & Mobility,Broken Traffic Signal,English,hand_written
+HW-0182,"Massive jam every evening near the flyover because of the narrow turn, it takes 45 minutes to cross 1 km.",Traffic & Mobility,Traffic Jam / Congestion Point,English,hand_written
+HW-0183,"Cars and trucks are parked on both sides of the lane, even an ambulance cannot pass.",Traffic & Mobility,Illegal Parking / Road Obstruction,English,hand_written
+HW-0184,An old rusted car has been abandoned in front of our gate for months and it is attracting stray dogs.,Traffic & Mobility,Abandoned Vehicle,English,hand_written
+HW-0185,"Signal timer is stuck on red for five minutes, people are jumping the signal.",Traffic & Mobility,Broken Traffic Signal,English,hand_written
+HW-0186,Shopkeepers have parked their delivery vans on the footpath and blocked the entire road.,Traffic & Mobility,Illegal Parking / Road Obstruction,English,hand_written
+HW-0187,"School hours see a huge congestion at the gate, there is no traffic personnel to manage it.",Traffic & Mobility,Traffic Jam / Congestion Point,English,hand_written
+HW-0188,"A broken down truck has been left on the roadside for over a week, causing obstruction.",Traffic & Mobility,Abandoned Vehicle,English,hand_written
+HW-0189,Vehicles are double parked outside the hospital and block the emergency entrance.,Traffic & Mobility,Illegal Parking / Road Obstruction,English,hand_written
+HW-0190,The pedestrian signal is not working so crossing the highway is risky.,Traffic & Mobility,Broken Traffic Signal,English,hand_written
+HW-0191,"main chauraha ka signal subah se band hai, koi police wala bhi nahi hai",Traffic & Mobility,Broken Traffic Signal,Hinglish,hand_written
+HW-0192,"flyover ke paas roz shaam ko bahut jam lagta hai, 1 km me 45 minute lagte hain",Traffic & Mobility,Traffic Jam / Congestion Point,Hinglish,hand_written
+HW-0193,"gali me dono taraf gaadiyan khadi hain, ambulance bhi nahi nikal sakti",Traffic & Mobility,Illegal Parking / Road Obstruction,Hinglish,hand_written
+HW-0194,"ek purani gaadi mahino se ghar ke saamne khadi hai, kabaad ho gayi hai",Traffic & Mobility,Abandoned Vehicle,Hinglish,hand_written
+HW-0195,"signal ka timer lal pe atka hai paanch minute se, log signal tod rahe hain",Traffic & Mobility,Broken Traffic Signal,Hinglish,hand_written
+HW-0196,"dukandaar ne apni gaadiyan footpath pe laga rakhi hain, road block ho gaya",Traffic & Mobility,Illegal Parking / Road Obstruction,Hinglish,hand_written
+HW-0197,"school ke time pe gate ke paas bahut bheed hoti hai, traffic wala koi nahi",Traffic & Mobility,Traffic Jam / Congestion Point,Hinglish,hand_written
+HW-0198,ek kharab truck ek hafte se sadak ke kinare pada hai,Traffic & Mobility,Abandoned Vehicle,Hinglish,hand_written
+HW-0199,"hospital ke bahar double parking hai, emergency gate band ho jata hai",Traffic & Mobility,Illegal Parking / Road Obstruction,Hinglish,hand_written
+HW-0200,"pedestrian signal kaam nahi karta, highway paar karna risky hai",Traffic & Mobility,Broken Traffic Signal,Hinglish,hand_written
+HW-0201,मुख्य चौराहे का ट्रैफिक सिग्नल सुबह से बंद है और अव्यवस्था फैली हुई है।,Traffic & Mobility,Broken Traffic Signal,Hindi,hand_written
+HW-0202,"फ्लाईओवर के पास हर शाम भारी जाम लगता है, एक किलोमीटर में आधा घंटा लग जाता है।",Traffic & Mobility,Traffic Jam / Congestion Point,Hindi,hand_written
+HW-0203,"गली में दोनों तरफ गाड़ियाँ खड़ी हैं, एम्बुलेंस भी नहीं निकल पाती।",Traffic & Mobility,Illegal Parking / Road Obstruction,Hindi,hand_written
+HW-0204,कई महीनों से एक पुरानी खराब गाड़ी हमारे घर के सामने लावारिस खड़ी है।,Traffic & Mobility,Abandoned Vehicle,Hindi,hand_written
+HW-0205,"सिग्नल की लाल बत्ती बहुत देर तक नहीं बदलती, लोग नियम तोड़ रहे हैं।",Traffic & Mobility,Broken Traffic Signal,Hindi,hand_written
+HW-0206,दुकानदारों ने फुटपाथ और सड़क पर ठेले व गाड़ियाँ खड़ी कर रखी हैं।,Traffic & Mobility,Illegal Parking / Road Obstruction,Hindi,hand_written
+HW-0207,स्कूल छूटने के समय गेट के सामने बहुत भीड़ और जाम रहता है।,Traffic & Mobility,Traffic Jam / Congestion Point,Hindi,hand_written
+HW-0208,"सड़क किनारे एक खराब ट्रक एक हफ्ते से पड़ा है, रास्ता संकरा हो गया है।",Traffic & Mobility,Abandoned Vehicle,Hindi,hand_written
+HW-0209,अस्पताल के बाहर दोहरी पार्किंग से आपातकालीन रास्ता बंद हो जाता है।,Traffic & Mobility,Illegal Parking / Road Obstruction,Hindi,hand_written
+HW-0210,"हाईवे पर पैदल यात्री सिग्नल खराब है, सड़क पार करना जोखिम भरा है।",Traffic & Mobility,Broken Traffic Signal,Hindi,hand_written
+HW-0211,"A huge branch of the neem tree has cracked and is hanging over the road above the bus stop, please cut it.",Public Safety & Nuisance,Fallen Tree / Danger Branch,English,hand_written
+HW-0212,The old building next to the market has cracks in its walls and parts of the balcony keep falling.,Public Safety & Nuisance,Dilapidated Structure Hazard,English,hand_written
+HW-0213,Illegal shops have come up on the footpath and a new floor is being built without any approval.,Public Safety & Nuisance,Illegal Construction / Encroachment,English,hand_written
+HW-0214,"Loud DJ music until 2 am every night, nobody can sleep and the police do not respond.",Public Safety & Nuisance,Noise Pollution,English,hand_written
+HW-0215,A pack of stray dogs chased and bit two children in our lane last week.,Public Safety & Nuisance,Stray Animal Menace,English,hand_written
+HW-0216,A tree fell across the road after the rain and has blocked traffic completely.,Public Safety & Nuisance,Fallen Tree / Danger Branch,English,hand_written
+HW-0217,"The abandoned half built structure near the school is collapsing in pieces, very unsafe for kids.",Public Safety & Nuisance,Dilapidated Structure Hazard,English,hand_written
+HW-0218,Someone has encroached the public park land and is building a wall around it.,Public Safety & Nuisance,Illegal Construction / Encroachment,English,hand_written
+HW-0219,Construction machine and loudspeakers running late at night near our residential area.,Public Safety & Nuisance,Noise Pollution,English,hand_written
+HW-0220,Stray cattle sit in the middle of the highway at night and cause accidents.,Public Safety & Nuisance,Stray Animal Menace,English,hand_written
+HW-0221,"neem ka bada ped tut gaya hai aur sadak pe latka hai, bus stop ke upar hai",Public Safety & Nuisance,Fallen Tree / Danger Branch,Hinglish,hand_written
+HW-0222,"market ke paas purani building ki deewaron me daraar hai, balcony ke tukde girte hain",Public Safety & Nuisance,Dilapidated Structure Hazard,Hinglish,hand_written
+HW-0223,footpath pe avaidh dukaane ban gayi hain aur bina permission ke naya floor ban raha hai,Public Safety & Nuisance,Illegal Construction / Encroachment,Hinglish,hand_written
+HW-0224,"raat 2 baje tak DJ ka shor hota hai, police bhi nahi aati",Public Safety & Nuisance,Noise Pollution,Hinglish,hand_written
+HW-0225,"awara kutton ne pichle hafte do bacchon ko kaata, gali me bahut dar hai",Public Safety & Nuisance,Stray Animal Menace,Hinglish,hand_written
+HW-0226,baarish me ped gir gaya aur road poori tarah band ho gayi,Public Safety & Nuisance,Fallen Tree / Danger Branch,Hinglish,hand_written
+HW-0227,"school ke paas adhoori imaarat tut kar gir rahi hai, bachon ke liye khatarnak",Public Safety & Nuisance,Dilapidated Structure Hazard,Hinglish,hand_written
+HW-0228,park ki zameen pe kisi ne kabza karke deewar utha di hai,Public Safety & Nuisance,Illegal Construction / Encroachment,Hinglish,hand_written
+HW-0229,raat ko late tak loudspeaker aur machine ka shor rehta hai,Public Safety & Nuisance,Noise Pollution,Hinglish,hand_written
+HW-0230,"raat me highway ke beech awara gaay baithi rehti hain, accident hote hain",Public Safety & Nuisance,Stray Animal Menace,Hinglish,hand_written
+HW-0231,"आँधी में पेड़ की बड़ी डाल टूटकर सड़क पर लटकी हुई है, कभी भी गिर सकती है।",Public Safety & Nuisance,Fallen Tree / Danger Branch,Hindi,hand_written
+HW-0232,बाज़ार के पास पुरानी जर्जर इमारत की दीवारों में दरारें हैं और छज्जा गिर रहा है।,Public Safety & Nuisance,Dilapidated Structure Hazard,Hindi,hand_written
+HW-0233,"फुटपाथ पर अवैध कब्ज़ा करके दुकानें बना ली गई हैं, बिना मंज़ूरी निर्माण चल रहा है।",Public Safety & Nuisance,Illegal Construction / Encroachment,Hindi,hand_written
+HW-0234,"रात भर तेज़ आवाज़ में डीजे बजता है, सोना मुश्किल है।",Public Safety & Nuisance,Noise Pollution,Hindi,hand_written
+HW-0235,"आवारा कुत्तों ने बच्चों को काट लिया, गली में डर का माहौल है।",Public Safety & Nuisance,Stray Animal Menace,Hindi,hand_written
+HW-0236,बारिश में पेड़ गिरने से सड़क पूरी तरह बंद हो गई है।,Public Safety & Nuisance,Fallen Tree / Danger Branch,Hindi,hand_written
+HW-0237,"स्कूल के पास की जर्जर बिल्डिंग टूटकर गिर रही है, बच्चों के लिए बहुत खतरनाक है।",Public Safety & Nuisance,Dilapidated Structure Hazard,Hindi,hand_written
+HW-0238,सरकारी ज़मीन पर कब्ज़ा करके अवैध दीवार बनाई जा रही है।,Public Safety & Nuisance,Illegal Construction / Encroachment,Hindi,hand_written
+HW-0239,देर रात तक लाउडस्पीकर और निर्माण मशीन का शोर रहता है।,Public Safety & Nuisance,Noise Pollution,Hindi,hand_written
+HW-0240,सड़क पर आवारा मवेशी बैठे रहते हैं जिससे हादसे हो रहे हैं।,Public Safety & Nuisance,Stray Animal Menace,Hindi,hand_written
+HW-0241,"The gate of the children's park is broken and hanging, stray animals walk in at night.",Parks & Public Spaces,Broken Fencing / Park Gate,English,hand_written
+HW-0242,"Swings and slides in the colony garden are rusted and one seesaw has broken, kids got hurt.",Parks & Public Spaces,Damaged Park Benches/Equipment,English,hand_written
+HW-0243,"People leave beer bottles and chip packets all over the garden, no one cleans it.",Parks & Public Spaces,Garden Littering,English,hand_written
+HW-0244,"Grass in the park has grown knee high and snakes have been seen, we cannot let kids play.",Parks & Public Spaces,Overgrown Vegetation / Unmaintained Grass,English,hand_written
+HW-0245,Boundary fence of the park is missing at the back so anyone can enter after dark.,Parks & Public Spaces,Broken Fencing / Park Gate,English,hand_written
+HW-0246,Benches in the park are broken and there is no seating for senior citizens.,Parks & Public Spaces,Damaged Park Benches/Equipment,English,hand_written
+HW-0247,"The park is full of food wrappers and plastic cups after the weekend, the dustbins are broken.",Parks & Public Spaces,Garden Littering,English,hand_written
+HW-0248,Overgrown bushes near the walking track block the path and nobody has trimmed them in months.,Parks & Public Spaces,Overgrown Vegetation / Unmaintained Grass,English,hand_written
+HW-0249,Open gym equipment in the park is damaged and has sharp edges.,Parks & Public Spaces,Damaged Park Benches/Equipment,English,hand_written
+HW-0250,"Park gate lock is broken and it stays open all night, drunk people sit inside.",Parks & Public Spaces,Broken Fencing / Park Gate,English,hand_written
+HW-0251,"bachon ke park ka gate tuta hua hai, raat ko jaanwar ghus jaate hain",Parks & Public Spaces,Broken Fencing / Park Gate,Hinglish,hand_written
+HW-0252,"colony garden ke jhoole aur slide zang lage hain, ek seesaw toot gaya hai",Parks & Public Spaces,Damaged Park Benches/Equipment,Hinglish,hand_written
+HW-0253,"garden me chips ke packets aur bottles faile rehte hain, safai nahi hoti",Parks & Public Spaces,Garden Littering,Hinglish,hand_written
+HW-0254,"park me ghaas ghutno tak badh gayi hai, saanp dikhe hain",Parks & Public Spaces,Overgrown Vegetation / Unmaintained Grass,Hinglish,hand_written
+HW-0255,"park ki boundary ka ek hissa gayab hai, raat ko koi bhi ghus jata hai",Parks & Public Spaces,Broken Fencing / Park Gate,Hinglish,hand_written
+HW-0256,"park ki benches tooti hain, buzurgon ke baithne ki jagah nahi",Parks & Public Spaces,Damaged Park Benches/Equipment,Hinglish,hand_written
+HW-0257,weekend ke baad park me plastic cups aur khana faila hota hai,Parks & Public Spaces,Garden Littering,Hinglish,hand_written
+HW-0258,"walking track pe jhaadiyan badh gayi hain, mahino se kaata nahi gaya",Parks & Public Spaces,Overgrown Vegetation / Unmaintained Grass,Hinglish,hand_written
+HW-0259,open gym ke equipment tut gaye hain aur nukile ho gaye hain,Parks & Public Spaces,Damaged Park Benches/Equipment,Hinglish,hand_written
+HW-0260,"park ka taala tuta hai, raat bhar khula rehta hai",Parks & Public Spaces,Broken Fencing / Park Gate,Hinglish,hand_written
+HW-0261,"बच्चों के पार्क का गेट टूटा हुआ है, रात में आवारा जानवर अंदर आ जाते हैं।",Parks & Public Spaces,Broken Fencing / Park Gate,Hindi,hand_written
+HW-0262,"पार्क के झूले और स्लाइड जंग खा चुके हैं, एक झूला टूट गया है।",Parks & Public Spaces,Damaged Park Benches/Equipment,Hindi,hand_written
+HW-0263,"पार्क में चिप्स के पैकेट और बोतलें बिखरी रहती हैं, सफाई नहीं होती।",Parks & Public Spaces,Garden Littering,Hindi,hand_written
+HW-0264,"पार्क की घास बहुत बड़ी हो गई है, साँप निकलने का डर रहता है।",Parks & Public Spaces,Overgrown Vegetation / Unmaintained Grass,Hindi,hand_written
+HW-0265,"पार्क की चारदीवारी का एक हिस्सा टूटा है, रात में बाहरी लोग घुस आते हैं।",Parks & Public Spaces,Broken Fencing / Park Gate,Hindi,hand_written
+HW-0266,"पार्क की बेंचें टूटी हैं, बुज़ुर्गों के बैठने की व्यवस्था नहीं है।",Parks & Public Spaces,Damaged Park Benches/Equipment,Hindi,hand_written
+HW-0267,त्योहार के बाद पार्क में प्लास्टिक के गिलास और कचरा पड़ा रहता है।,Parks & Public Spaces,Garden Littering,Hindi,hand_written
+HW-0268,"वॉकिंग ट्रैक पर झाड़ियाँ उग आई हैं, कई महीनों से छँटाई नहीं हुई।",Parks & Public Spaces,Overgrown Vegetation / Unmaintained Grass,Hindi,hand_written
+HW-0269,ओपन जिम के उपकरण टूटे हुए हैं और नुकीले हो गए हैं।,Parks & Public Spaces,Damaged Park Benches/Equipment,Hindi,hand_written
+HW-0270,"पार्क का ताला टूटा है, गेट रात भर खुला रहता है।",Parks & Public Spaces,Broken Fencing / Park Gate,Hindi,hand_written
+HW-0271,Can you tell me what documents are required to apply for a new trade licence in this ward?,Other / General,General Civic Inquiry,English,hand_written
+HW-0272,The clerk at the ward office was rude to me and asked for money to process my property tax receipt.,Other / General,Municipal Staff Behavior Complaint,English,hand_written
+HW-0273,"I want to apply for a name correction on my birth certificate, how do I do it and where?",Other / General,Uncategorized Administrative Request,English,hand_written
+HW-0274,What are the office timings of the municipal corporation and which counter handles water connection applications?,Other / General,General Civic Inquiry,English,hand_written
+HW-0275,The inspector never answers his phone and behaved very badly when we went to his office.,Other / General,Municipal Staff Behavior Complaint,English,hand_written
+HW-0276,"Kindly update the owner name in the property records, the application has been pending for three months.",Other / General,Uncategorized Administrative Request,English,hand_written
+HW-0277,Where can I find the list of public holidays and the schedule of the ward committee meetings?,Other / General,General Civic Inquiry,English,hand_written
+HW-0278,Staff at the help desk shouted at senior citizens and refused to accept our form.,Other / General,Municipal Staff Behavior Complaint,English,hand_written
+HW-0279,"Please issue a no objection certificate for my shop, the file has not moved since March.",Other / General,Uncategorized Administrative Request,English,hand_written
+HW-0280,Is there any scheme under which the corporation gives subsidy for rooftop rainwater harvesting?,Other / General,General Civic Inquiry,English,hand_written
+HW-0281,"naye trade licence ke liye kaun se documents lagte hain, ye ward office se pata chalega kya",Other / General,General Civic Inquiry,Hinglish,hand_written
+HW-0282,ward office ke clerk ne bahut badtameezi se baat ki aur paise maange,Other / General,Municipal Staff Behavior Complaint,Hinglish,hand_written
+HW-0283,"birth certificate me naam sudhar karna hai, kahan aur kaise apply karu",Other / General,Uncategorized Administrative Request,Hinglish,hand_written
+HW-0284,nagar nigam ka office timing kya hai aur paani connection ka counter kaunsa hai,Other / General,General Civic Inquiry,Hinglish,hand_written
+HW-0285,inspector phone nahi uthata aur office jaane par chilla ke baat karta hai,Other / General,Municipal Staff Behavior Complaint,Hinglish,hand_written
+HW-0286,property record me naam change ki application teen mahine se pending hai,Other / General,Uncategorized Administrative Request,Hinglish,hand_written
+HW-0287,ward committee ki meeting ka schedule kahan mil sakta hai,Other / General,General Civic Inquiry,Hinglish,hand_written
+HW-0288,help desk wale ne buzurgon ko daanta aur form lene se mana kar diya,Other / General,Municipal Staff Behavior Complaint,Hinglish,hand_written
+HW-0289,"meri dukaan ka NOC chahiye, file march se aage nahi badhi",Other / General,Uncategorized Administrative Request,Hinglish,hand_written
+HW-0290,kya corporation rainwater harvesting par subsidy deta hai,Other / General,General Civic Inquiry,Hinglish,hand_written
+HW-0291,"नया व्यापार लाइसेंस बनवाने के लिए कौन से दस्तावेज़ चाहिए, कृपया जानकारी दें।",Other / General,General Civic Inquiry,Hindi,hand_written
+HW-0292,वार्ड कार्यालय के कर्मचारी ने बदतमीज़ी से बात की और रसीद के लिए रिश्वत माँगी।,Other / General,Municipal Staff Behavior Complaint,Hindi,hand_written
+HW-0293,"जन्म प्रमाण पत्र में नाम सुधारना है, इसकी प्रक्रिया क्या है?",Other / General,Uncategorized Administrative Request,Hindi,hand_written
+HW-0294,नगर निगम कार्यालय का समय क्या है और जल कनेक्शन का आवेदन कहाँ जमा होता है?,Other / General,General Civic Inquiry,Hindi,hand_written
+HW-0295,अधिकारी फोन नहीं उठाते और दफ्तर जाने पर बुज़ुर्गों से बहुत बुरा व्यवहार करते हैं।,Other / General,Municipal Staff Behavior Complaint,Hindi,hand_written
+HW-0296,संपत्ति रिकॉर्ड में मालिक का नाम बदलने का आवेदन तीन महीने से लंबित है।,Other / General,Uncategorized Administrative Request,Hindi,hand_written
+HW-0297,वार्ड समिति की बैठक की तारीखें कहाँ से मिलेंगी?,Other / General,General Civic Inquiry,Hindi,hand_written
+HW-0298,हेल्प डेस्क पर बैठे कर्मचारी ने हमारा फॉर्म लेने से मना कर दिया और चिल्लाया।,Other / General,Municipal Staff Behavior Complaint,Hindi,hand_written
+HW-0299,"मेरी दुकान के लिए अनापत्ति प्रमाण पत्र जारी किया जाए, फाइल मार्च से अटकी है।",Other / General,Uncategorized Administrative Request,Hindi,hand_written
+HW-0300,क्या नगर निगम वर्षा जल संचयन पर कोई अनुदान देता है?,Other / General,General Civic Inquiry,Hindi,hand_written

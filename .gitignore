@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.local
+.env.*.local
+node_modules/
+frontend/dist/
+.firebase/
+service-account*.json
+
+backend/.local/
+.venv/
