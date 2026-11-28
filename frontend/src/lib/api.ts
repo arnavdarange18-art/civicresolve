@@ -83,10 +83,11 @@ async function call<T>(path: string, init: RequestInit = {}, signal?: AbortSigna
 
 const J = (b: unknown) => JSON.stringify(b);
 export const canConnectLocalDirectory = Boolean(import.meta.env.VITE_FIREBASE_API_KEY) &&
-  [location.hostname, new URL(API_URL, location.href).hostname].every(host => ["127.0.0.1", "localhost", "[::1]"].includes(host));
+  (location.protocol === "https:" && new URL(API_URL, location.href).origin === location.origin ||
+   [location.hostname, new URL(API_URL, location.href).hostname].every(host => ["127.0.0.1", "localhost", "[::1]"].includes(host)));
 function directoryHeaders(access?: string): Record<string, string> {
   if (!access) return {};
-  if (!canConnectLocalDirectory) throw new Error("Google directory access requires a loopback API.");
+  if (!canConnectLocalDirectory) throw new Error("Google directory access requires a trusted same-origin API.");
   return {"X-Directory-Access": access};
 }
 export const api = {
@@ -95,7 +96,18 @@ export const api = {
   assignOfficer: (uid: string, department: string, access?: string) =>
     call<{uid: string; department: string}>("/admin/officers", {method: "PUT", headers: directoryHeaders(access), body: J({uid, department})}),
   preview: (b: { text: string; lat: number; lng: number; category?: string }, signal?: AbortSignal) => call<Preview>("/complaints/preview", { method: "POST", body: J(b) }, signal),
-  create: (b: { text: string; lat: number; lng: number; label?: string; join_id?: string; category?: string; photo?: string }, video?: File | null) => {
+  create: async (b: { text: string; lat: number; lng: number; label?: string; join_id?: string; category?: string; photo?: string }, video?: File | null) => {
+    if (video && import.meta.env.VITE_CHUNKED_VIDEO === "1") {
+      const upload = "/video-uploads/" + crypto.randomUUID();
+      const chunk = 2 * 1024 * 1024;
+      const count = Math.ceil(video.size / chunk);
+      if (!count || count > 4) throw new ApiError(422, "Choose a video up to 8 MiB.");
+      for (let part = 0; part < count; part++) {
+        await call(upload + "/" + part, {method: "PUT", body: video.slice(part * chunk, (part + 1) * chunk)});
+      }
+      return call<{id: string; joined: boolean; priority?: string; due_at?: string}>(
+        upload + "/submit?parts=" + count, {method: "POST", body: J(b)});
+    }
     const form = new FormData();
     if (video) { form.append("report", J(b)); form.append("video", video); }
     return call<{ id: string; joined: boolean; priority?: string; due_at?: string }>(
@@ -104,10 +116,19 @@ export const api = {
   video: async (cid: string, id: string, signal: AbortSignal) => {
     const token = await tokenProvider();
     if (!token) throw new ApiError(401, "Sign in to view this video.");
-    const res = await fetch(API_URL + "/complaints/" + encodeURIComponent(cid) + "/videos/" + encodeURIComponent(id),
-      { headers: { Authorization: "Bearer " + token }, signal, cache: "no-store" });
-    if (!res.ok) throw new ApiError(res.status, "Video unavailable.");
-    return res.blob();
+    const url = API_URL + "/complaints/" + encodeURIComponent(cid) + "/videos/" + encodeURIComponent(id);
+    const chunked = import.meta.env.VITE_CHUNKED_VIDEO === "1";
+    const blobs: Blob[] = [];
+    let count = 1;
+    for (let i = 0; i < count; i++) {
+      const res = await fetch(url + (chunked ? "?part=" + i : ""), {
+        headers: {Authorization: "Bearer " + token}, signal, cache: "no-store"
+      });
+      if (!res.ok) throw new ApiError(res.status, "Video unavailable.");
+      if (chunked) count = Math.ceil(Number(res.headers.get("X-Video-Size")) / (2 * 1024 * 1024));
+      blobs.push(await res.blob());
+    }
+    return new Blob(blobs, {type: blobs[0].type});
   },
   review: (id: string, action: "confirm" | "reopen") => call<Summary>(`/complaints/${encodeURIComponent(id)}/review`, { method: "POST", body: J({ action }) }),
   track: (id: string) => call<Detail>(`/track/${encodeURIComponent(id)}`),

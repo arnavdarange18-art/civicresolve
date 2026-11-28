@@ -18,7 +18,7 @@ def directory(access_token=None):
     try:
         if isinstance(default.credential.get_credential(), AnonymousCredentials) and not os.getenv("FIREBASE_AUTH_EMULATOR_HOST"):
             if not access_token:
-                raise HTTPException(428, "Connect your project-owner Google account to manage officers in this local session.")
+                raise HTTPException(428, "Connect your project-owner Google account to manage officers in this session.")
             temporary = firebase_admin.initialize_app(Credentials(access_token), {"projectId": default.project_id}, name=uuid4().hex)
         yield temporary or default
     except auth.UserNotFoundError as exc:

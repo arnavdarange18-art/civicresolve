@@ -1,0 +1,12 @@
+.git
+**/.env
+**/.env.local
+**/.env.*.local
+**/node_modules
+frontend/dist
+backend/.local
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.sqlite3*
+**/service-account*.json

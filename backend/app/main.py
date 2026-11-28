@@ -7,6 +7,7 @@ from dataclasses import replace
 from functools import wraps
 from datetime import datetime, timedelta, timezone
 from typing import Literal
+from uuid import UUID
 
 import numpy as np
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
@@ -25,9 +26,16 @@ from .local_store import LocalStore
 from .store import FirestoreStore, MemoryStore, now_iso
 from .video import ReportChanged, Video, inspect_video, read_upload
 
-if DEV_MODE:
+postgres_url = os.getenv("DATABASE_URL") if not DEV_MODE else None
+if DEV_MODE or postgres_url:
     local_path = os.environ.get("CIVIC_LOCAL_DB")
-    store = LocalStore(local_path) if local_path else MemoryStore()
+    if postgres_url:
+        from .postgres_store import PostgresStore
+        store = PostgresStore(postgres_url)
+        if not FIREBASE_PROJECT_ID:
+            raise RuntimeError("Firebase project ID required for production")
+    else:
+        store = LocalStore(local_path) if local_path else MemoryStore()
     if FIREBASE_PROJECT_ID:
         import firebase_admin
         import google.auth
@@ -55,7 +63,7 @@ def local_write(handler):
     """Commit all parts of a local mutation together."""
     @wraps(handler)
     def wrapped(*args, **kwargs):
-        if isinstance(store, LocalStore):
+        if postgres_url or isinstance(store, LocalStore):
             with store.transaction():
                 return handler(*args, **kwargs)
         return handler(*args, **kwargs)
@@ -248,6 +256,28 @@ async def create_with_video(request: Request, user: Principal = Depends(current_
     return await run_in_threadpool(save_report, body, user, video)
 
 
+if postgres_url:
+    @app.put("/video-uploads/{upload_id}/{part}")
+    async def upload_part(upload_id: UUID, part: int, request: Request, user: Principal = Depends(current_user)):
+        if not 0 <= part < 4:
+            raise HTTPException(422, "Invalid video part")
+        data = bytearray()
+        async for chunk in request.stream():
+            if len(data) + len(chunk) > 2 * 1024 * 1024:
+                raise HTTPException(413, "Video part exceeds 2 MiB")
+            data.extend(chunk)
+        if not data:
+            raise HTTPException(422, "Empty video part")
+        await run_in_threadpool(store.stage_part, user.uid, upload_id, part, bytes(data))
+        return {"ok": True}
+
+    @app.post("/video-uploads/{upload_id}/submit", status_code=201)
+    @local_write
+    def finish_video(upload_id: UUID, body: CreateIn, parts: int = Query(ge=1, le=4), user: Principal = Depends(current_user)):
+        clip = inspect_video(store.take_parts(user.uid, upload_id, parts), user.uid)
+        return save_report(body, user, clip)
+
+
 @local_write
 def save_report(body: CreateIn, user: Principal, video: Video | None = None):
     if body.join_id:
@@ -322,12 +352,16 @@ def visible_videos(c, user):
 
 
 @app.get("/complaints/{cid}/videos/{video_id}")
-def complaint_video(video_id: str, c: dict = Depends(private_case), user: Principal = Depends(current_user)):
+def complaint_video(video_id: str, part: int | None = Query(default=None, ge=0, le=3), c: dict = Depends(private_case), user: Principal = Depends(current_user)):
     ref = visible_videos(c, user).get(video_id)
     if not ref:
         raise HTTPException(404, "No such video")
-    return Response(store.video_bytes(video_id, ref["size"]), media_type=ref["mime"],
-                    headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+    data = store.video_bytes(video_id, ref["size"])
+    if part is not None:
+        start = part * 2 * 1024 * 1024
+        data = data[start:start + 2 * 1024 * 1024]
+    return Response(data, media_type=ref["mime"],
+                    headers={"Cache-Control": "private, no-store", "X-Video-Size": str(ref["size"]), "X-Content-Type-Options": "nosniff"})
 
 
 @app.get("/complaints/{cid}")
