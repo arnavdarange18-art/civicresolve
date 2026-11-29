@@ -3,6 +3,10 @@
   "installCommand": "npm --prefix frontend ci",
   "outputDirectory": "frontend/dist",
   "framework": null,
+  "env": {
+    "DIRECTORY_IDENTITY_PROVIDER": "projects/764758588825/locations/global/workloadIdentityPools/civicresolve-live/providers/vercel",
+    "DIRECTORY_SERVICE_ACCOUNT": "civic-officer-directory@civicresolve-cac51.iam.gserviceaccount.com"
+  },
   "rewrites": [
     {
       "source": "/api/:path*",

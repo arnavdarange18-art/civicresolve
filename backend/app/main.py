@@ -21,6 +21,7 @@ from . import notify
 from . import priority as pr
 from .auth import Principal, current_user, staff_user, token_user
 from .config import ALLOWED_ORIGINS, DEV_MODE, DUPLICATE_RADIUS_M, FIREBASE_CREDENTIALS, FIREBASE_PROJECT_ID, JOB_KEY, LOCAL_AUTH
+from .firebase_officers import directory_token
 from .geo import cell_key, haversine_m, neighbour_cells
 from .ml import BASE_SEVERITY, META, analyze, cosine
 from .civic_text import duration_days
@@ -108,12 +109,12 @@ class OfficerAssignment(BaseModel):
 
 
 @app.get("/admin/officers/candidates")
-def officer_candidates(user: Principal = Depends(staff_user), x_directory_access: str | None = Header(default=None)):
+def officer_candidates(user: Principal = Depends(staff_user), access_token: str | None = Depends(directory_token)):
     if user.role != "admin":
         raise HTTPException(403, "admin only")
     if not LOCAL_AUTH:
         from . import firebase_officers
-        with firebase_officers.directory(x_directory_access) as directory:
+        with firebase_officers.directory(access_token) as directory:
             return firebase_officers.candidates(directory)
     if not isinstance(store, LocalStore):
         raise HTTPException(404, "Local directory unavailable")
@@ -121,7 +122,7 @@ def officer_candidates(user: Principal = Depends(staff_user), x_directory_access
 
 
 @app.put("/admin/officers")
-def assign_officer(body: OfficerAssignment, user: Principal = Depends(staff_user), x_directory_access: str | None = Header(default=None)):
+def assign_officer(body: OfficerAssignment, user: Principal = Depends(staff_user), access_token: str | None = Depends(directory_token)):
     if user.role != "admin":
         raise HTTPException(403, "admin only")
     if body.department not in META["department_by_category"].values():
@@ -130,7 +131,7 @@ def assign_officer(body: OfficerAssignment, user: Principal = Depends(staff_user
         raise HTTPException(409, "Choose a different user.")
     if not LOCAL_AUTH:
         from . import firebase_officers
-        with firebase_officers.directory(x_directory_access) as directory:
+        with firebase_officers.directory(access_token) as directory:
             firebase_officers.assign(directory, body.uid, body.department, store.record_privileges if postgres_url else None)
         return {"uid": body.uid, "department": body.department}
     if not isinstance(store, LocalStore):
@@ -611,7 +612,7 @@ class RoleIn(BaseModel):
 
 
 @app.post("/admin/roles")
-def set_role(body: RoleIn, user: Principal = Depends(staff_user), x_directory_access: str | None = Header(default=None)):
+def set_role(body: RoleIn, user: Principal = Depends(staff_user), access_token: str | None = Depends(directory_token)):
     """Give a signed-up person the staff or admin role. They must sign out and in again to pick it up."""
     if user.role != "admin":
         raise HTTPException(403, "admin only")
@@ -622,7 +623,7 @@ def set_role(body: RoleIn, user: Principal = Depends(staff_user), x_directory_ac
     from firebase_admin import auth
 
     from .firebase_officers import directory
-    with directory(x_directory_access) as admin_app:
+    with directory(access_token) as admin_app:
         target = auth.get_user_by_email(body.email, app=admin_app)
         if target.uid == user.uid and body.role != "admin":
             raise HTTPException(409, "Use another administrator to change your own role.")
