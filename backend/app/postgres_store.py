@@ -30,7 +30,7 @@ class PostgresStore:
             db.execute("SELECT pg_advisory_xact_lock(18567191)")
             token = self.current.set(db)
             try:
-                yield
+                yield db
             finally:
                 self.current.reset(token)
 
