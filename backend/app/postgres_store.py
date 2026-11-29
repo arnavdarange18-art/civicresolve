@@ -34,6 +34,29 @@ class PostgresStore:
             finally:
                 self.current.reset(token)
 
+    def expected_privileges(self, uid):
+        with self.connection() as db:
+            return db.execute("SELECT role, department FROM civic_role_checks WHERE uid=%s", (uid,)).fetchone()
+
+    def record_privileges(self, uid, role, department):
+        # This can only restrict signed Firebase claims. Persist before changing
+        # Firebase so an interrupted remote update cannot preserve old access.
+        with self.connection() as db:
+            db.execute("""INSERT INTO civic_role_checks VALUES (%s,%s,%s) ON CONFLICT(uid)
+                DO UPDATE SET role=excluded.role, department=excluded.department""", (uid, role, department))
+
+    def allow_request(self, bucket, limit):
+        with self.connection() as db:
+            # One atomic counter per subject and operation, shared by all instances.
+            db.execute("DELETE FROM civic_request_limits WHERE window_start < floor(extract(epoch from now())/60)::bigint - 60")
+            row = db.execute("""INSERT INTO civic_request_limits AS r VALUES
+                (%s, floor(extract(epoch from now())/60)::bigint, 1)
+                ON CONFLICT (bucket) DO UPDATE SET window_start=excluded.window_start,
+                    hits=CASE WHEN r.window_start=excluded.window_start THEN r.hits+1 ELSE 1 END
+                WHERE r.window_start<>excluded.window_start OR r.hits < %s RETURNING hits""",
+                (bucket, limit)).fetchone()
+            return row is not None
+
     def new_id(self):
         with self.connection() as db:
             number = db.execute("""INSERT INTO civic_meta VALUES ('sequence','1')
@@ -61,6 +84,7 @@ class PostgresStore:
             if prior_update and (not current or current["updated_at"] != prior_update):
                 raise ReportChanged()
             if video:
+                self.check_video_capacity(db)
                 db.execute("INSERT INTO civic_videos VALUES (%s,%s)", (video.id, video.data))
                 values = {**values, "videos": {**current.get("videos", {}), video.id: video.reference()}}
             if prior_update:
@@ -121,12 +145,16 @@ class PostgresStore:
         with self.connection() as db:
             return [r[0] for r in db.execute("SELECT email FROM civic_subscribers WHERE id=%s", (cid,))]
 
+    @staticmethod
+    def check_video_capacity(db):
+        if db.execute("SELECT pg_database_size(current_database()) >= 400000000").fetchone()[0]:
+            from fastapi import HTTPException
+            raise HTTPException(507, "Video storage is full. You can still submit a text complaint.")
+
     def stage_part(self, owner, upload_id, part, data):
         with self.transaction() as db:
             db.execute("DELETE FROM civic_upload_parts WHERE created_at < now() - interval '1 hour'")
-            if db.execute("SELECT pg_database_size(current_database()) >= 400000000").fetchone()[0]:
-                from fastapi import HTTPException
-                raise HTTPException(507, "Video storage is full. You can still submit a text complaint.")
+            self.check_video_capacity(db)
             # At most one unfinished clip per user.
             db.execute("DELETE FROM civic_upload_parts WHERE owner_uid=%s AND upload_id<>%s", (owner, upload_id))
             db.execute("""INSERT INTO civic_upload_parts(owner_uid,upload_id,part,data) VALUES (%s,%s,%s,%s)

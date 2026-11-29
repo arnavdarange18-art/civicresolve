@@ -11,7 +11,7 @@ export async function portalAccess(token: string): Promise<{role: "citizen" | "s
 
 export interface Top3 { category: string; p: number }
 export interface Priority { score: number; label: "Critical" | "High" | "Medium" | "Low"; safety: boolean; parts: Record<string, number> }
-export interface Duplicate { id: string; distance_m: number; similarity: number; subcategory: string; reports: number; status: string }
+export interface Duplicate { id: string; similarity: number; subcategory: string; reports: number; status: string }
 export interface Preview {
   language: string; category: string; subcategory: string; department: string; confidence: number; needs_review: boolean;
   top3: Top3[]; priority: Priority; sla_hours: number; duplicates: Duplicate[]; model_version: string;

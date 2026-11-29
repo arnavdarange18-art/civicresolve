@@ -61,7 +61,8 @@ def test_create_duplicate_join_and_track_privacy():
     cid = a["id"]
     # a neighbour describes the same pothole 60 m away: preview offers the match, citizen joins it
     near = {"text": "school ke paas road pe gaddha hai, bachche gir rahe hain", "lat": LAT + 0.0005, "lng": LNG}
-    pv = client.post("/complaints/preview", json=near).json()
+    assert client.post("/complaints/preview", json=near).json()["duplicates"] == []
+    pv = client.post("/complaints/preview", json=near, headers=CITIZEN2).json()
     assert pv["duplicates"] and pv["duplicates"][0]["id"] == cid
     j = client.post("/complaints", json={**near, "join_id": cid}, headers=CITIZEN2).json()
     assert j == {"id": cid, "joined": True}
@@ -71,7 +72,7 @@ def test_create_duplicate_join_and_track_privacy():
     assert pub["reports"] == 2
     blob = str(pub)
     assert "priya" not in blob and "amit" not in blob and "gaddha" not in blob      # no user ids, no complaint text
-    assert pub["location"] == {"lat": round(LAT, 3), "lng": round(LNG, 3)}          # coarse location only
+    assert "location" not in pub
     # only the owner (or staff) sees the text
     assert client.get(f"/complaints/{cid}", headers=CITIZEN).json()["text"] == POTHOLE
     assert client.get(f"/complaints/{cid}", headers={"Authorization": "Bearer dev:stranger:citizen"}).status_code == 403
@@ -115,7 +116,8 @@ def test_cluster_job():
         client.post("/complaints", json={"text": "sewage overflow on the road, gutter ka paani bhar gaya hai",
                                          "lat": 28.7 + i * 0.0003, "lng": 77.3}, headers={"Authorization": f"Bearer dev:u{i}:citizen"})
     assert client.post("/jobs/cluster", headers={"X-Job-Key": "test-key"}).json()["clusters"] >= 1
-    cl = client.get("/staff/clusters", headers=PWD).json()
+    assert client.get("/staff/clusters", headers=PWD).json() == []
+    cl = client.get("/staff/clusters", headers={"Authorization": "Bearer dev:root:admin"}).json()
     assert cl and cl[0]["count"] >= 4 and cl[0]["radius_m"] <= 200
 
 
@@ -162,7 +164,14 @@ def test_photo_validation_and_owner_only_visibility():
     u = {"Authorization": "Bearer dev:photo1:citizen"}
     body = {"text": "gutter overflowing near market", "lat": 28.62, "lng": 77.21}
     assert client.post("/complaints", json={**body, "photo": "http://evil/x.jpg"}, headers=u).status_code == 422
-    ok = client.post("/complaints", json={**body, "photo": "data:image/jpeg;base64,/9j/4AAQ"}, headers=u)
+    import base64
+    import io
+    from PIL import Image
+    assert client.post("/complaints", json={**body, "photo": "data:image/jpeg;base64,/9j/4AAQ"}, headers=u).status_code == 422
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8)).save(buf, "PNG")
+    image = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    ok = client.post("/complaints", json={**body, "photo": image}, headers=u)
     assert ok.status_code == 201
     cid = ok.json()["id"]
     assert "photo" not in client.get(f"/track/{cid}").json()

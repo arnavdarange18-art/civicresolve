@@ -71,3 +71,16 @@ def test_firebase_assignment_uses_auth_even_with_local_complaints(tmp_path, monk
     assert client.put("/admin/officers", json=body).status_code == 409
     assert len(writes) == 1
     local.db.close()
+def test_stale_firebase_privileges_cannot_access_staff(monkeypatch):
+    from types import SimpleNamespace
+    from app.auth import Principal
+    store = SimpleNamespace(expected_privileges=lambda uid: ("citizen", None))
+    monkeypatch.setattr(main, "postgres_url", "configured")
+    monkeypatch.setattr(main, "store", store)
+    from fastapi import HTTPException
+    import pytest
+    with pytest.raises(HTTPException) as err:
+        main.portal_user(Principal("former-officer", role="staff", department="Water"))
+    assert err.value.status_code == 401
+    store.expected_privileges = lambda uid: ("staff", "Water")
+    assert main.portal_user(Principal("officer", role="staff", department="Water")).role == "staff"

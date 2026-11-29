@@ -217,7 +217,7 @@ export default function Report() {
                 {ai.duplicates.length > 0 && (
                   <div style={{ marginTop: 18, padding: 16, borderRadius: 14, border: "1.5px dashed #FF8A3D" }}>
                     <b>{t("rep.dupN", { n: ai.duplicates.length })}</b>
-                    <p className="mute" style={{ fontSize: 13.5, margin: "6px 0 10px" }}>{t("rep.dupB", { sub: ai.duplicates[0].subcategory, d: ai.duplicates[0].distance_m })}</p>
+                    <p className="mute" style={{ fontSize: 13.5, margin: "6px 0 10px" }}>{t("rep.dupB", { sub: ai.duplicates[0].subcategory })}</p>
                     <div className="row wrap" style={{ gap: 8 }}>
                       <button className={`btn btn-s ${join ? "btn-p" : ""}`} aria-pressed={!!join} onClick={() => setJoin(join ? null : ai.duplicates[0].id)}>{join ? t("rep.dupJoined") : t("rep.dupJoin")}</button>
                     </div>

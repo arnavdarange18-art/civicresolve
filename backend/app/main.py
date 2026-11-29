@@ -1,4 +1,5 @@
 """CivicResolve AI backend. Run:  DEV_MODE=1 uvicorn app.main:app --reload"""
+import hashlib
 import hmac
 import json
 import math
@@ -15,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 
+from .photo import clean_photo
 from . import notify
 from . import priority as pr
 from .auth import Principal, current_user, staff_user, token_user
@@ -75,6 +77,10 @@ identity_namespace = f"firebase:{FIREBASE_PROJECT_ID}" if FIREBASE_PROJECT_ID el
 
 
 def portal_user(user: Principal = Depends(token_user)):
+    if postgres_url and user.role in ("admin", "staff"):
+        expected = store.expected_privileges(user.uid)
+        if expected is not None and expected != (user.role, user.department):
+            raise HTTPException(401, "Refresh your sign-in to update your permissions.")
     if LOCAL_AUTH and isinstance(store, LocalStore) and user.role != "admin":
         department = store.officer_department(identity_namespace, user.uid)
         if department:
@@ -82,7 +88,7 @@ def portal_user(user: Principal = Depends(token_user)):
     return user
 
 
-if DEV_MODE:
+if DEV_MODE or postgres_url:
     app.dependency_overrides[current_user] = portal_user
 
 
@@ -125,7 +131,7 @@ def assign_officer(body: OfficerAssignment, user: Principal = Depends(staff_user
     if not LOCAL_AUTH:
         from . import firebase_officers
         with firebase_officers.directory(x_directory_access) as directory:
-            firebase_officers.assign(directory, body.uid, body.department)
+            firebase_officers.assign(directory, body.uid, body.department, store.record_privileges if postgres_url else None)
         return {"uid": body.uid, "department": body.department}
     if not isinstance(store, LocalStore):
         raise HTTPException(404, "Local directory unavailable")
@@ -173,7 +179,7 @@ def _find_matches(ai: dict, lat: float, lng: float) -> list[dict]:
         d = haversine_m(lat, lng, c["location"]["lat"], c["location"]["lng"])
         sim = cosine(ai["embedding"], c["embedding"])
         if d <= DUPLICATE_RADIUS_M and sim >= META["duplicate_similarity_threshold"]:
-            out.append({"id": c["id"], "distance_m": round(d), "similarity": round(sim, 2), "subcategory": c["subcategory"],
+            out.append({"id": c["id"], "similarity": round(sim, 2), "subcategory": c["subcategory"],
                         "reports": c["reports"], "status": c["status"]})
     return sorted(out, key=lambda m: -m["similarity"])
 
@@ -214,7 +220,6 @@ def _public_view(c: dict) -> dict:
     d["timeline"] = [{"status": e["status"], "at": e["at"],
                       "by": e["by"] if e["by"] in ("system", "reporter") else "officer",
                       "note": None} for e in c["timeline"]]
-    d["location"] = {"lat": round(c["location"]["lat"], 3), "lng": round(c["location"]["lng"], 3)}
     d["escalation_chain"] = ESCALATION_CHAIN
     return d
 
@@ -234,19 +239,45 @@ def health():
     return {"ok": True, "model": META["version"], "dev": DEV_MODE}
 
 
+def enforce_quota(action, subject, limit):
+    if postgres_url:
+        bucket = action + ":" + hashlib.sha256(subject.encode()).hexdigest()
+        if not store.allow_request(bucket, limit):
+            raise HTTPException(429, "Please wait a minute and try again.", headers={"Retry-After": "60"})
+
+
+def submitter(user: Principal = Depends(current_user)):
+    enforce_quota("submit", user.uid, 10)
+    return user
+
+
+def uploader(user: Principal = Depends(current_user)):
+    enforce_quota("upload", user.uid, 40)
+    return user
+
+
 @app.post("/complaints/preview")
-def preview(body: PreviewIn):
+def preview(body: PreviewIn, request: Request):
     """What the AI understood, before the citizen submits. Public so it works before sign-in; stores nothing."""
-    return _public_ai(_analysis(body.text, body.lat, body.lng, body.category))
+    address = request.client.host if request.client else "unknown"
+    if os.getenv("VERCEL") == "1":
+        address = request.headers.get("x-vercel-forwarded-for", address).split(",")[0].strip()
+    enforce_quota("preview", address, 60)
+    result = _public_ai(_analysis(body.text, body.lat, body.lng, body.category))
+    if request.headers.get("authorization"):
+        token_user(request.headers["authorization"])
+    else:
+        result["duplicates"] = []
+    return result
 
 
 @app.post("/complaints", status_code=201)
-def create(body: CreateIn, user: Principal = Depends(current_user)):
+def create(body: CreateIn, user: Principal = Depends(submitter)):
     return save_report(body, user)
 
 
 @app.post("/complaints/with-video", status_code=201)
-async def create_with_video(request: Request, user: Principal = Depends(current_user)):
+async def create_with_video(request: Request, user: Principal = Depends(submitter)):
     report, data = await read_upload(request)
     try:
         body = CreateIn.model_validate_json(report)
@@ -258,7 +289,7 @@ async def create_with_video(request: Request, user: Principal = Depends(current_
 
 if postgres_url:
     @app.put("/video-uploads/{upload_id}/{part}")
-    async def upload_part(upload_id: UUID, part: int, request: Request, user: Principal = Depends(current_user)):
+    async def upload_part(upload_id: UUID, part: int, request: Request, user: Principal = Depends(uploader)):
         if not 0 <= part < 4:
             raise HTTPException(422, "Invalid video part")
         data = bytearray()
@@ -273,7 +304,7 @@ if postgres_url:
 
     @app.post("/video-uploads/{upload_id}/submit", status_code=201)
     @local_write
-    def finish_video(upload_id: UUID, body: CreateIn, parts: int = Query(ge=1, le=4), user: Principal = Depends(current_user)):
+    def finish_video(upload_id: UUID, body: CreateIn, parts: int = Query(ge=1, le=4), user: Principal = Depends(submitter)):
         clip = inspect_video(store.take_parts(user.uid, upload_id, parts), user.uid)
         return save_report(body, user, clip)
 
@@ -304,8 +335,7 @@ def save_report(body: CreateIn, user: Principal, video: Video | None = None):
 
     a = _analysis(body.text, body.lat, body.lng, body.category)
     ai, p = a["ai"], a["priority"]
-    if body.photo and not body.photo.startswith(("data:image/jpeg;base64,", "data:image/png;base64,", "data:image/webp;base64,")):
-        raise HTTPException(422, "photo must be a jpeg, png or webp data URL")
+    photo = clean_photo(body.photo) if body.photo is not None else None
     chosen = body.category
     now = datetime.now(timezone.utc)
     c = {
@@ -315,7 +345,7 @@ def save_report(body: CreateIn, user: Principal, video: Video | None = None):
         "priority": p, "sla_hours": a["sla_hours"], "due_at": (now + timedelta(hours=a["sla_hours"])).isoformat(),
         "status": "received", "escalation_level": 0, "active": True, "reports": 1, "assignee": None,
         "location": {"lat": body.lat, "lng": body.lng, "cell": cell_key(body.lat, body.lng), "label": body.label},
-        "photo": body.photo, "embedding": ai["embedding"], "created_at": now.isoformat(), "updated_at": now.isoformat(),
+        "photo": photo, "embedding": ai["embedding"], "created_at": now.isoformat(), "updated_at": now.isoformat(),
         "timeline": [_event("received"), _event("classified", f"{ai['category']} / {ai['subcategory']}, confidence {ai['confidence']:.2f}"
                                                  + (", category chosen by the citizen" if chosen else ""))],
     }
@@ -601,7 +631,12 @@ def set_role(body: RoleIn, user: Principal = Depends(staff_user), x_directory_ac
             claims["department"] = body.department
         else:
             claims.pop("department", None)
-        auth.set_custom_user_claims(target.uid, claims, app=admin_app)
+        if postgres_url:
+            store.record_privileges(target.uid, body.role, claims.get("department"))
+        if claims != (target.custom_claims or {}):
+            auth.set_custom_user_claims(target.uid, claims, app=admin_app)
+            if (target.custom_claims or {}).get("role") in ("admin", "staff"):
+                auth.revoke_refresh_tokens(target.uid, app=admin_app)
     return {"ok": True, "uid": target.uid}
 
 
@@ -618,7 +653,11 @@ def departments(user: Principal = Depends(staff_user)):
 
 @app.get("/staff/clusters")
 def clusters(user: Principal = Depends(staff_user)):
-    return store.clusters()
+    rows = store.clusters()
+    if user.role == "admin":
+        return rows
+    allowed = {c["id"] for c in store.queue(user.department)}
+    return [row for row in rows if row.get("complaint_ids") and allowed.issuperset(row["complaint_ids"])]
 
 
 def _job_auth(x_job_key: str = Header(default="")):

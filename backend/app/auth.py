@@ -5,6 +5,9 @@ Dev token format:  dev:<uid>:<role>[:<department>]   e.g.  dev:priya:citizen   d
 """
 import os
 import logging
+import json
+
+import requests
 from dataclasses import dataclass
 
 from fastapi import Depends, Header, HTTPException
@@ -41,6 +44,25 @@ def _verify(token: str) -> Principal:
         logging.getLogger(__name__).warning("Firebase token verification failed (%s; cause: %s)",
                                             type(e).__name__, type(e.__cause__).__name__)
         raise HTTPException(401, "invalid token") from e
+    if os.getenv("VERCEL") == "1" and d.get("role") in ("admin", "staff"):
+        # The public Identity Toolkit lookup accepts the caller's own verified ID
+        # token. This checks account state without a long-lived administrator key.
+        try:
+            res = requests.post("https://identitytoolkit.googleapis.com/v1/accounts:lookup",
+                                params={"key": os.environ["VITE_FIREBASE_API_KEY"]},
+                                json={"idToken": token}, timeout=6)
+            if res.status_code == 400:
+                raise HTTPException(401, "Sign in again to continue.")
+            res.raise_for_status()
+            account = res.json()["users"][0]
+            if account["localId"] != d["uid"] or account.get("disabled") or int(account["validSince"]) > d["auth_time"]:
+                raise HTTPException(401, "Sign in again to continue.")
+            if "customAttributes" in account:
+                current = json.loads(account["customAttributes"])
+                if any(current.get(k) != d.get(k) for k in ("role", "department")):
+                    raise HTTPException(401, "Refresh your session to update your permissions.")
+        except (requests.RequestException, KeyError, ValueError, IndexError) as exc:
+            raise HTTPException(503, "Unable to verify current staff access.") from exc
     return Principal(d["uid"], d.get("role", "citizen"), d.get("department"), d.get("email"), d.get("email_verified") is True)
 
 

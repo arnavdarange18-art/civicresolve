@@ -120,7 +120,7 @@ export const en = {
   "rep.safetyT": "Safety risk detected.", "rep.safetyB": "This will be marked Critical and sent to the duty officer.",
   "rep.unsureT": "Not sure yet.", "rep.unsureB": "Pick the closest match, add detail, or submit and a human will choose.",
   "rep.category": "Category", "rep.goesTo": "Goes to", "rep.conf": "AI confidence", "rep.priority": "Priority", "rep.due": "Response due", "rep.thenEsc": "then auto-escalates",
-  "rep.dupN": "Similar reports within 500 m: {n}", "rep.dupB": "{sub}, {d} m away. Join it to add your voice instead of filing a second ticket.", "rep.dupJoin": "Yes, same issue", "rep.dupJoined": "Joined ✓",
+  "rep.dupN": "Similar reports within 500 m: {n}", "rep.dupB": "{sub} nearby. Join it to add your voice instead of filing a second ticket.", "rep.dupJoin": "Yes, same issue", "rep.dupJoined": "Joined ✓",
   "rep.submit": "Submit complaint", "rep.join": "Join this complaint", "rep.signToSubmit": "Sign in to submit", "rep.sending": "Sending…",
   "rep.privacy": "Your name and phone are never shown publicly.", "rep.seePublic": "See what is public",
   // track

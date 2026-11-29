@@ -7,3 +7,7 @@ CREATE TABLE IF NOT EXISTS civic_upload_parts (
  data bytea NOT NULL CHECK(octet_length(data) BETWEEN 1 AND 2097152),
  created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(owner_uid,upload_id,part)
 );
+CREATE TABLE IF NOT EXISTS civic_role_checks (uid text PRIMARY KEY, role text NOT NULL, department text);
+CREATE TABLE IF NOT EXISTS civic_request_limits (
+    bucket text PRIMARY KEY, window_start bigint NOT NULL, hits integer NOT NULL
+);

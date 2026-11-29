@@ -1,6 +1,6 @@
 // Email/password and Google share one Firebase session and one backend identity.
-import { initializeApp } from "firebase/app";
-import { GoogleAuthProvider, connectAuthEmulator, createUserWithEmailAndPassword, getAuth, onIdTokenChanged, reauthenticateWithPopup, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User as FirebaseUser } from "firebase/auth";
+import { initializeApp } from "@firebase/app";
+import { GoogleAuthProvider, connectAuthEmulator, createUserWithEmailAndPassword, getAuth, onIdTokenChanged, reauthenticateWithPopup, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User as FirebaseUser } from "@firebase/auth";
 import type { User } from "./auth";
 
 const app = initializeApp({

@@ -44,9 +44,15 @@ def candidates(app):
     return sorted(people, key=lambda p: (p["email"] or p["uid"]).casefold())
 
 
-def assign(app, uid, department):
+def assign(app, uid, department, record_privileges=None):
     target = auth.get_user(uid, app=app)
     claims = target.custom_claims or {}
     if target.disabled or claims.get("role") == "admin":
         raise HTTPException(409, "Choose an active Firebase user who is not an admin.")
+    if record_privileges:
+        record_privileges(uid, "staff", department)
+    if claims.get("role") == "staff" and claims.get("department") == department:
+        return
     auth.set_custom_user_claims(uid, {**claims, "role": "staff", "department": department}, app=app)
+    if claims.get("role") == "staff":
+        auth.revoke_refresh_tokens(uid, app=app)
