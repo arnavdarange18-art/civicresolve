@@ -1,3 +1,4 @@
+import { ReportDownload } from "../components/ReportDownload";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ApiError, api, type Detail } from "../lib/api";
@@ -79,6 +80,7 @@ export default function Track() {
         <>
           <div className="row wrap" style={{ gap: 10, marginTop: 16 }}><span className="mono" style={{ fontWeight: 600 }}>{c.id}</span><StatusChip status={c.status} level={c.escalation_level} /><PriorityChip {...c.priority} /></div>
           <h1 className="dsp" style={{ fontSize: "clamp(30px, 4vw, 44px)", marginTop: 12 }}>{c.subcategory} · {cat(c.category)}</h1>
+          <ReportDownload source={{ kind: "complaint", id: c.id, privateView: c.text !== undefined }} />
           <div className="row wrap" style={{ gap: 24, marginTop: 28, alignItems: "flex-start" }}>
             <section className="card" style={{ flex: "3 1 480px", padding: 28, minWidth: 0 }}>
               {c.can_review && <div className="banner c-g" style={{ marginBottom: 24 }}>

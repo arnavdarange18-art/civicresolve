@@ -1,3 +1,4 @@
+import { ReportDownload } from "../components/ReportDownload";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type Cluster } from "../lib/api";
@@ -32,6 +33,7 @@ export default function Hotspots() {
                   <strong>{c.category}</strong>
                   <div className="mute" style={{ fontSize: 13.5, marginTop: 4 }}>{c.count} complaints · {c.reports} reports · {c.radius_m} m wide · priority {c.avg_priority}</div>
                 </button>
+                {sel === c.id && <ReportDownload source={{ kind: "cluster", id: c.id, updatedAt: c.updated_at }} />}
                 {sel === c.id && <div style={{ fontSize: 13.5, padding: "6px 4px" }}>{c.complaint_ids.map((id) => <Link key={id} to={`/staff/cases/${id}`} style={{ marginRight: 10 }}>{id}</Link>)}</div>}
               </li>
             ))}

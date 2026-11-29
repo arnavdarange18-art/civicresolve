@@ -1,3 +1,4 @@
+import { ReportDownload } from "../components/ReportDownload";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type PublicSpot } from "../lib/api";
@@ -37,6 +38,7 @@ export default function PublicHotspots() {
                   <strong>{cat(c.category)}</strong>
                   <div className="mute" style={{ fontSize: 13.5, marginTop: 4 }}>{t("hot.row", { n: c.count, r: c.radius_m })}</div>
                 </button>
+                {sel === String(i) && <ReportDownload source={{ kind: "publicSpot", spot: c }} />}
               </li>
             ))}
           </ul>

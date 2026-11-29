@@ -1,3 +1,4 @@
+import { ReportDownload } from "../components/ReportDownload";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type Detail, type Summary } from "../lib/api";
@@ -99,6 +100,7 @@ export function Case() {
       <Link to="/staff" className="btn btn-s">← Queue</Link>
       <div className="row wrap" style={{ gap: 8, marginTop: 18 }}><StatusChip status={c.status} level={c.escalation_level} /><PriorityChip {...c.priority} /><span className="chip c-p">{c.reports} report{c.reports > 1 ? "s" : ""}</span></div>
       <h1 className="dsp" style={{ fontSize: 38, marginTop: 14 }}>{c.subcategory} · {c.category}</h1>
+      <ReportDownload source={{ kind: "complaint", id: c.id, privateView: true }} />
       <div className="row wrap" style={{ gap: 20, marginTop: 24, alignItems: "flex-start" }}>
         <div style={{ flex: "3 1 520px", display: "grid", gap: 16, minWidth: 0 }}>
           <section className="card" style={{ padding: 24 }}>
