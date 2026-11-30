@@ -32,10 +32,10 @@ VITE_FIREBASE_APP_ID=<appId>
 
 4. Restart with `python start.py`. Both account pages now offer Google sign-in and email/password. Firebase handles identity and the local API verifies its ID tokens. Complaints continue to use the existing local SQLite database. Firebase gives users their own UIDs, so an earlier demo account and a Firebase account have separate complaint histories.
 
-For the two-terminal development setup, start the backend with `python backend/run_demo.py --firebase-project YOUR_PROJECT_ID` and run Vite with the same public configuration. The local authentication integration needs only the public Web app config. For a Firestore deployment, follow the deployment section in README.md.
+For the two-terminal development setup, start the backend with `python backend/run_demo.py --firebase-project YOUR_PROJECT_ID` and run Vite with the same public configuration. The local authentication integration needs only the public Web app config. For the live Vercel, Neon and Firebase setup, see the [deployment guide](DEPLOYMENT.md).
 
 ## Developing with hot reload
 
 In one terminal run `python backend/run_demo.py`. In another, run `cd frontend`, `npm ci` and `npm run dev`. Open the Vite address using localhost. The frontend uses the API at http://localhost:8000 by default. The one-command launcher uses a same-origin API under `/api`.
 
-Cloud setup, Google sign-in and optional email delivery are documented in README.md.
+Production settings, scheduled jobs and optional email delivery are documented in the [deployment guide](DEPLOYMENT.md).
