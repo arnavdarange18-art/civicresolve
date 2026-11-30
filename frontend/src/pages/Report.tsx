@@ -56,6 +56,10 @@ export default function Report() {
   const [text, setText] = useState(draft.text ?? "");
   const [point, setPoint] = useState(draft.point ?? DEFAULT_POINT);
   const [located, setLocated] = useState(draft.located ?? false);
+  const locationRequest = useRef(0);
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState<"rep.noLoc" | "rep.locDenied" | null>(null);
+  useEffect(() => () => { locationRequest.current++; }, []);
   const [editingPin, setEditingPin] = useState(false);
   const [coords, setCoords] = useState({ lat: String(point.lat), lng: String(point.lng) });
   const [label, setLabel] = useState(draft.label ?? "");
@@ -91,12 +95,28 @@ export default function Report() {
     setText(value); setChosen(null); setJoin(null);
   }
   function applyPoint(lat: number, lng: number) {
+    locationRequest.current++; setLocating(false); setLocationError(null);
     setPoint({lat, lng}); setLocated(true); setEditingPin(false); setJoin(null); setErr(null);
   }
   function locate() {
-    if (!navigator.geolocation) { setEditingPin(true); setErr(t("rep.noLoc")); return; }
-    navigator.geolocation.getCurrentPosition(p => applyPoint(p.coords.latitude, p.coords.longitude),
-      () => { setEditingPin(true); setErr(t("rep.noLoc")); }, { enableHighAccuracy: true, timeout: 8000 });
+    const request = ++locationRequest.current;
+    setLocationError(null);
+    function fail(denied: boolean) {
+      setLocating(false); setEditingPin(true);
+      setLocationError(denied ? "rep.locDenied" : "rep.noLoc");
+    }
+    if (!navigator.geolocation) { fail(false); return; }
+    setLocating(true);
+    function read(highAccuracy: boolean) {
+      navigator.geolocation.getCurrentPosition(position => {
+        if (request === locationRequest.current) applyPoint(position.coords.latitude, position.coords.longitude);
+      }, error => {
+        if (request !== locationRequest.current) return;
+        if (highAccuracy && (error.code === 2 || error.code === 3)) read(false);
+        else fail(error.code === 1);
+      }, { enableHighAccuracy: highAccuracy, timeout: highAccuracy ? 8000 : 12000, maximumAge: 0 });
+    }
+    read(true);
   }
   function useCoordinates() {
     const lat = Number(coords.lat), lng = Number(coords.lng);
@@ -140,12 +160,13 @@ export default function Report() {
           <div className="card" style={{ padding: 18, marginTop: 16 }}>
             <div className="row wrap" style={{ justifyContent: "space-between", gap: 8 }}>
               <span className="lbl" style={{ margin: 0 }}>{t("rep.where")}</span>
-              <button className="btn btn-s" onClick={locate}>{t("rep.useLoc")}</button>
+              <button className="btn btn-s" disabled={locating} onClick={locate}>{t(locating ? "rep.locating" : "rep.useLoc")}</button>
             </div>
             <div className="row wrap" style={{gap: 12, marginTop: 10}}>
               <span className="mute">{located ? point.lat.toFixed(4) + ", " + point.lng.toFixed(4) : import.meta.env.VITE_FIREBASE_API_KEY ? t("rep.editPin") : t("rep.demoPin")}</span>
-              <button className="btn btn-s" aria-expanded={editingPin} onClick={() => { setCoords({lat: String(point.lat), lng: String(point.lng)}); setEditingPin(!editingPin); }}>{t("rep.editPin")}</button>
+              <button className="btn btn-s" aria-expanded={editingPin} onClick={() => { locationRequest.current++; setLocating(false); setLocationError(null); setCoords({lat: String(point.lat), lng: String(point.lng)}); setEditingPin(!editingPin); }}>{t("rep.editPin")}</button>
             </div>
+            {locationError && <p className="banner c-r" role="alert">{t(locationError)}</p>}
             {editingPin && <div className="row wrap" style={{gap: 10, marginTop: 12}}>
               {(["lat","lng"] as const).map(k => <label key={k} className="lbl" style={{flex:"1 1 100px"}}>{t(k === "lat" ? "rep.latitude" : "rep.longitude")}
                 <input type="number" step="any" className="inp" value={coords[k]} onChange={e => setCoords({...coords,[k]:e.target.value})} />
@@ -227,7 +248,7 @@ export default function Report() {
             )}
 
             {err && <div role="alert" className="banner c-r" style={{ marginTop: 16 }}>{err}</div>}
-            <button className="btn btn-p btn-block" style={{ marginTop: 20, minHeight: 54, fontSize: 16 }} disabled={busy || processingPhoto || videoBusy || !ai || editingPin || (Boolean(import.meta.env.VITE_FIREBASE_API_KEY) && !located)} onClick={submit}>
+            <button className="btn btn-p btn-block" style={{ marginTop: 20, minHeight: 54, fontSize: 16 }} disabled={busy || locating || processingPhoto || videoBusy || !ai || editingPin || (Boolean(import.meta.env.VITE_FIREBASE_API_KEY) && !located)} onClick={submit}>
               {busy ? t("rep.sending") : join ? t("rep.join") : user ? t("rep.submit") : t("rep.signToSubmit")}
             </button>
             <p className="mute" style={{ margin: "12px 0 0", fontSize: 12.5, textAlign: "center" }}>{t("rep.privacy")} <Link to="/open-data" style={{ color: "var(--acc-t)" }}>{t("rep.seePublic")}</Link></p>

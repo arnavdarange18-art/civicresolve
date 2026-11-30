@@ -114,6 +114,7 @@ export const en = {
   "rep.label": "Your complaint", "rep.ph": "e.g. paani nahi aa raha Lane 7 mein, kal se…", "rep.where": "Where is it?", "rep.gps": "GPS found", "rep.useLoc": "Use my location",
   "rep.street": "Street or landmark", "rep.streetPh": "Street or landmark, e.g. near Govt. School, Sector 14", "rep.photo": "Photo (optional)", "rep.photoRemove": "Remove photo",
   "rep.photoAlt": "Attached photo preview", "rep.photoNote": "Shrunk on your device before sending. Only you and the department officers can see it.",
+  "rep.locating": "Finding location…", "rep.locDenied": "Location permission is off. Allow location for this site in your browser or enter the coordinates below.",
   "rep.noLoc": "Location is unavailable. Enter the coordinates of the issue.",
   "rep.sendFail": "We couldn't send your complaint. {msg} Nothing was lost; your text is still here.",
   "rep.preview": "AI preview", "rep.waiting": "waiting for text", "rep.startTyping": "Start typing, or pick a sample above.",
