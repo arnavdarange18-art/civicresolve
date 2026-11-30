@@ -19,6 +19,7 @@ export default function Hotspots() {
     <main className="container" style={{ padding: "24px 24px 64px" }}>
       <h1 className="dsp" style={{ fontSize: 34 }}>Hotspots</h1>
       <p className="p mute" style={{ marginTop: 8 }}>Four or more open complaints of the same type within 150 m. Refreshed hourly.</p>
+      {rows && rows.length > 0 && <ReportDownload source={{ kind: "allClusters" }} />}
       {err && <div className="banner c-r" role="alert" style={{ marginTop: 16 }}>{err}</div>}
       {!rows && !err && <div style={{ marginTop: 20 }}><Skeleton rows={3} /></div>}
       {rows && rows.length === 0 && <div style={{ marginTop: 20 }}><Empty title="No hotspots yet">Clusters appear after the hourly job finds repeated complaints in one place.</Empty></div>}

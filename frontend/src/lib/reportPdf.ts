@@ -2,11 +2,12 @@ import pdfMake from "pdfmake/build/pdfmake";
 import type { Content } from "pdfmake/interfaces";
 import regular from "@expo-google-fonts/noto-sans-devanagari/400Regular/NotoSansDevanagari_400Regular.ttf?url";
 import bold from "@expo-google-fonts/noto-sans-devanagari/700Bold/NotoSansDevanagari_700Bold.ttf?url";
-import { api, type PublicSpot } from "./api";
+import { api, type Cluster, type PublicSpot } from "./api";
 import type { Lang } from "./i18n";
 
 export type ReportSource =
   | { kind: "complaint"; id: string; privateView: boolean }
+  | { kind: "allClusters" }
   | { kind: "cluster"; id: string; updatedAt: string }
   | { kind: "publicSpot"; spot: PublicSpot };
 
@@ -27,6 +28,19 @@ export async function downloadReport(source: ReportSource, lang: Lang) {
   function field(name: string, value: string | number) {
     content.push({ text: [{ text: name + "   ", bold: true }, String(value)], margin: [0, 2] });
   }
+  function writeSpot(spot: PublicSpot, cluster?: Cluster) {
+    field(label("Category", "श्रेणी"), spot.category);
+    field(label("Complaints", "शिकायतें"), spot.count);
+    field(label("Radius", "दायरा"), spot.radius_m + " m");
+    field(label("Approximate centre", "अनुमानित केंद्र"), spot.lat + ", " + spot.lng);
+    if (cluster) {
+      field("Cluster ID", cluster.id);
+      field("Updated", date(cluster.updated_at));
+      field("Reports", cluster.reports);
+      field("Average priority", cluster.avg_priority);
+      field("Complaint IDs", cluster.complaint_ids.join(", "));
+    }
+  }
   let filename: string;
   if (source.kind === "complaint") {
     const c = await (source.privateView ? api.mine(source.id) : api.track(source.id));
@@ -44,6 +58,17 @@ export async function downloadReport(source: ReportSource, lang: Lang) {
       field(date(event.at), event.status.replace(/_/g, " "));
       if (event.note) content.push({ text: event.note, margin: [0, 0, 0, 5] });
     }
+  } else if (source.kind === "allClusters") {
+    const clusters = (await api.clusters()).sort((a, b) => b.avg_priority - a.avg_priority);
+    if (!clusters.length) throw new Error("No hotspots available");
+    filename = "All-Hotspots-" + new Date().toISOString().slice(0, 10);
+    clusters.forEach((cluster, index) => {
+      content.push({
+        text: label("Hotspot", "हॉटस्पॉट") + " " + (index + 1) + " / " + clusters.length,
+        fontSize: 16, bold: true, margin: [0, 0, 0, 8], pageBreak: index ? "before" : undefined,
+      });
+      writeSpot(cluster, cluster);
+    });
   } else {
     const cluster = source.kind === "cluster"
       ? (await api.clusters()).find(c => c.id === source.id && c.updated_at === source.updatedAt)
@@ -51,17 +76,7 @@ export async function downloadReport(source: ReportSource, lang: Lang) {
     const spot = source.kind === "publicSpot" ? source.spot : cluster;
     if (!spot) throw new Error("Hotspot unavailable");
     filename = cluster?.id ?? "public-hotspot";
-    field(label("Category", "श्रेणी"), spot.category);
-    field(label("Complaints", "शिकायतें"), spot.count);
-    field(label("Radius", "दायरा"), spot.radius_m + " m");
-    field(label("Approximate centre", "अनुमानित केंद्र"), spot.lat + ", " + spot.lng);
-    if (cluster) {
-      field("Cluster ID", cluster.id);
-      field("Updated", date(cluster.updated_at));
-      field("Reports", cluster.reports);
-      field("Average priority", cluster.avg_priority);
-      field("Complaint IDs", cluster.complaint_ids.join(", "));
-    }
+    writeSpot(spot, cluster);
   }
   await pdfMake.createPdf({
     info: { title, author: "CivicResolve" }, pageSize: "A4", pageMargins: [44, 48, 44, 52],

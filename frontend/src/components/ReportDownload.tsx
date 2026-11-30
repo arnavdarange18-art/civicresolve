@@ -18,9 +18,12 @@ export function ReportDownload({ source }: { source: ReportSource }) {
       setBusy(false);
     }
   }
+  const buttonLabel = source.kind === "allClusters"
+    ? (lang === "hi" ? "सभी हॉटस्पॉट की PDF डाउनलोड करें" : "Download all hotspots as PDF")
+    : (lang === "hi" ? "रिपोर्ट PDF डाउनलोड करें" : "Download report PDF");
   return <div style={{ marginTop: 12 }}>
     <button className="btn btn-s" type="button" disabled={busy} onClick={download}>
-      {lang === "hi" ? (busy ? "PDF बन रही है…" : "रिपोर्ट PDF डाउनलोड करें") : (busy ? "Preparing PDF…" : "Download report PDF")}
+      {busy ? (lang === "hi" ? "PDF बन रही है…" : "Preparing PDF…") : buttonLabel}
     </button>
     {failed && <p role="alert">{lang === "hi" ? "रिपोर्ट डाउनलोड नहीं हुई। पेज रीफ़्रेश करके फिर से कोशिश करें।" : "Could not download this report. Refresh the page and try again."}</p>}
   </div>;
