@@ -6,16 +6,7 @@ A resident reports a broken streetlight on the way home. Another resident can jo
 
 ## From street to resolution
 
-```mermaid
-flowchart LR
-    A["Citizen reports an issue"] --> B["Review category and nearby matches"]
-    B --> C["File a complaint or join one"]
-    C --> D["Department priority queue"]
-    D --> E["Officer resolves case"]
-    E --> F["Citizen reviews outcome"]
-    F -->|Reopen| D
-    D -->|Overdue| G["Escalation recorded in timeline"]
-```
+![Complaint flow from reporting and matching through the department queue, resolution and citizen review. Reopened cases return to the queue. Overdue cases record an escalation in the timeline.](docs/complaint-flow.png)
 
 | Workspace | What you can do |
 | --- | --- |
