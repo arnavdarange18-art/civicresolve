@@ -1,6 +1,6 @@
 # CivicResolve AI
 
-**[Open the live portal →](https://civicresolve-murex.vercel.app)** · [Deployment guide](DEPLOYMENT.md) · [API health](https://civicresolve-murex.vercel.app/api/health)
+**[Open the live portal →](https://civicresolve-murex.vercel.app)** · [Download project documentation (PDF, 23 pages)](https://github.com/arnavdarange18-art/civicresolve/raw/refs/heads/main/docs/CivicResolve_AI_Complete_Project_Documentation.pdf) · [Deployment guide](DEPLOYMENT.md) · [API health](https://civicresolve-murex.vercel.app/api/health)
 
 A resident reports a broken streetlight on the way home. Another resident can join the same complaint. The street lighting officer sees one case, its priority and its deadline. After the repair, the residents can check the timeline and reopen the case if the light is still out.
 
